@@ -13,6 +13,9 @@ import weka.core.Instances;
 import weka.core.converters.ArffLoader;
 import weka.filters.unsupervised.attribute.StringToWordVector;
 
+
+// TODO: les Categories les plus demandées 
+
 public class ML {
 
     public ML(String arffFilePath) {
