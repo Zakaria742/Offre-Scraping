@@ -31,7 +31,7 @@ public class reKrute {
     private long lastRequest = 0;
 
     public reKrute(boolean watch) {
-        this(watch, 2, Integer.MAX_VALUE);
+        this(watch, 198, Integer.MAX_VALUE);
     }
 
     /** maxPages et maxJobs limitent les requetes et doivent etre superieurs a zero. */
@@ -79,8 +79,8 @@ public class reKrute {
                     if (job != null) {
                         emploiDispo.add(job);
                         if (watch) {
-                            System.out.printf("ReKrute - page %d - offre %d : %s%n",
-                                    page, emploiDispo.size(), job.getTitle());
+                            System.out.printf("ReKrute - page %d - offre %d : %s - categorie : %s%n",
+                                    page, emploiDispo.size(), job.getTitle(), job.getCategorie());
                         }
                     }
                 } catch (InterruptedException e) {
@@ -161,12 +161,12 @@ public class reKrute {
 
         String education = info(document, "Niveau d'étude");
         String contract = info(document, "Contrat");
-        String category = info(document, "Fonctions");
+        String category = info(document, "Fonction");
         if (contract.isEmpty()) {
             contract = metadata.optString("employmentType", "").trim();
         }
         if (category.isEmpty()) {
-            category = info(document, "Secteurs");
+            category = info(document, "Secteur");
         }
         String description = String.join(" ", section(document, "Poste"));
         if (description.isEmpty()) {
@@ -185,19 +185,19 @@ public class reKrute {
             url = siteUrl(document.select("meta[property=og:url]").attr("content"));
         }
         // Job echappe deja titre/description ; arffData() exporte les autres champs bruts.
-        return new Job(url, title, arffField(city), publication, requirements, description,
-                publisher, arffField(education), arffField(contract), arffField(category));
+        return new Job(url, title, city, publication, requirements, description,
+                publisher, education, contract, category);
     }
 
     private static String info(Document document, String label) {
         for (Element row : document.select(".jo-infoRow")) {
             if (row.select(".jo-infoLabel").text().equalsIgnoreCase(label)) {
-                Elements values = row.select(".jo-infoValue .jo-infoItem");
-                return values.isEmpty() ? row.select(".jo-infoValue").text()
-                        : String.join(" ; ", values.eachText());
+                Element values = row.selectFirst(".jo-infoValue span");
+                return values.text().isEmpty() ? row.select(".jo-infoItem").text()
+                        : values.text();
             }
         }
-        return "";
+        return "Autre";
     }
 
     private static ArrayList<String> section(Document document, String label) {
@@ -258,10 +258,6 @@ public class reKrute {
             // Un lien absent ou mal forme n'est pas une annonce exploitable.
         }
         return "";
-    }
-
-    private static String arffField(String value) {
-        return value.replace("\\", "\\\\").replace("'", "\\'");
     }
 
     public ArrayList<Job> jobs() {

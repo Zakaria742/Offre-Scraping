@@ -1,20 +1,18 @@
 package com.example.mAnnonces;
 
-import java.net.MalformedURLException;
 import java.util.ArrayList;
-import java.util.List;
 
-import org.w3c.dom.Node;
 import org.jsoup.Jsoup;
+import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import org.jsoup.select.Elements;
-import org.jsoup.nodes.Document;
+
 import com.example.Job;
 
 public class mAnnonces {
     String site = "https://www.marocannonces.com/";
     String originalLink = "https://www.marocannonces.com/categorie/309/Emploi/Offres-emploi/";
-    int totalPages = 100;
+    int totalPages = 100; //100
     private static ArrayList<Job> jobs = new ArrayList<>();
 
     public mAnnonces(boolean watch) {
@@ -22,7 +20,7 @@ public class mAnnonces {
             int currentPage = 1;
             int totalJobs = 0;
             ArrayList<String> links = new ArrayList<>();
-            while (currentPage < totalPages) {
+            while (currentPage <= totalPages) {
                 Document annoncementsSite = Jsoup.connect(originalLink + currentPage++ + ".html").get();
                 Elements jobLinks = annoncementsSite.select("ul[class='cars-list'] > li > a");
 

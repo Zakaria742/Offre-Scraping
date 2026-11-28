@@ -49,14 +49,13 @@ public class jobPortal {
                         Element jobDetailOptions = annonce.selectFirst("ul[class='careerfy-jobdetail-options']");
 
                         // Information de l'offre :
-                        String Title = jobDetailContent.selectFirst("div[class='careerfy-content-title']").text()
-                                .replace("\"", "\\\"").replace("'", "\\'");
+                        String Title = jobDetailContent.selectFirst("div[class='careerfy-content-title']").text();
 
                         String[] categorie_tmp = annonce.select(".careerfy-jobdetail-list > figcaption > span").text()
                                 .split("Offres d'emploi");
                         String Category = (categorie_tmp.length > 0) ? categorie_tmp[categorie_tmp.length - 1]
                                 : "null";
-                        if (Category.matches("null")) {
+                        if (Category.matches("null") || Category.isEmpty()) {
                             break;
                         }
 

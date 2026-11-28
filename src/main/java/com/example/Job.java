@@ -1,10 +1,11 @@
 package com.example;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Set;
 import java.util.LinkedHashSet;
 import java.util.Locale.Category;
-
+import java.text.Normalizer;
 import org.json.JSONObject;
 
 public class Job {
@@ -21,29 +22,51 @@ public class Job {
     private static int Current_Id = 0;
     private int Id = 0;
     private static Set<String> Categories = new LinkedHashSet<>();
+
+    private static final Set<String> CANONICAL = new LinkedHashSet<>(Arrays.asList(
+            "commercial", "marketing", "distribution", "informatique",
+            "ingenierie", "comptabilite", "banque", "audit", "rh",
+            "assistanat", "centre d'appels", "hotellerie", "tourisme",
+            "sante", "logistique", "btp", "automobile", "agroalimentaire",
+            "energie", "juridique", "enseignement", "immobilier", "autre"));
+
+
     public Job(String OriginalLink, String Title, String Emplacement, String DatePublication,
-            ArrayList<String> Exigences, String Description, String Publisher, String NiveauEtude, String TypeContrat, String Categorie) {
+            ArrayList<String> Exigences, String Description, String Publisher, String NiveauEtude, String TypeContrat,
+            String Categorie) {
         this.OriginalLink = OriginalLink;
         this.Title = Title.replace("\"", "\\\"").trim();
-        this.Emplacement = Emplacement;
+        this.Emplacement = Emplacement.toLowerCase();
         this.DatePublication = DatePublication;
-        this.Description = Description.replace("\"", "\\\"").trim();
+        this.Description = Description.replace("\"", "\\\"").trim().toLowerCase();
         this.Exigences = Exigences;
         this.Publisher = Publisher;
-        this.NiveauEtude = NiveauEtude;
-        this.TypeContrat = TypeContrat;
-        this.Categorie = Categorie;
+        this.NiveauEtude = NiveauEtude.toLowerCase();
+        this.TypeContrat = TypeContrat.toLowerCase();
         this.Id = Current_Id++;
-        Categories.add("\"" + Categorie.trim() + "\"");
+        this.Categorie = canonicalize(Categorie);
+        Categories.add(this.Categorie);
     }
 
     public Job() {
     }
 
+public static String canonicalize(String raw) {
+    if (raw == null || raw.trim().isEmpty()) return "autre";
+    String first = raw.split("[,./;]")[0].trim().toLowerCase();
+    String norm = Normalizer.normalize(first, Normalizer.Form.NFD)
+                            .replaceAll("\\p{M}", "");
+    for (String c : CANONICAL) {
+        if (norm.startsWith(c)) return c;
+    }
+    return "autre";
+}
+
     public String toString() {
         return String.format(
                 "Original Link : %s\nTitle : %s\nEmplacement : %s\nDate de Publication : %s\nExigences : %s\nDescription : %s\nPublisher : %s\n",
-                OriginalLink, Title, Emplacement, DatePublication, Exigences, Description, (Publisher.length() <= 0) ? "Not found" : Publisher);
+                OriginalLink, Title, Emplacement, DatePublication, Exigences, Description,
+                (Publisher.length() <= 0) ? "Not found" : Publisher);
     }
 
     public String getTitle() {
@@ -62,59 +85,66 @@ public class Job {
         return OriginalLink;
     }
 
-
     public ArrayList<String> getExigences() {
         return Exigences;
     }
 
-    public static Set<String> cats(){
+    public String getCategorie() {
+        return this.Categorie;
+    }
+
+    public static Set<String> cats() {
         return Categories;
     }
-    public static void setCats(Set<String> cats){
+
+    public static void setCats(Set<String> cats) {
         Categories = cats;
     }
 
-    public static String arffHeader(){
+    public static String arffHeader() {
         return String.format("""
-                @relation \"Job\"
-                @attribute Titre string
-                @attribute Categorie %s
-                @attribute Description string
-                @attribute Type_contrat string
-                @attribute Emplacement string
-                @attribute Niveau_education string
+                        @relation \"Job\"
+                        @attribute Titre string
+                        @attribute Categorie %s
+                        @attribute Description string
+                        @attribute Type_contrat string
+                        @attribute Emplacement string
+                        @attribute Niveau_education string
 
-                @data
+                        @data
 
-        """, cats().toString().replace("[", "{").replace("]", "}"));
+                """, cats().toString().replace("[", "{").replace("]", "}"));
     }
-    public String arffData(){
-        return String.format("\"%s\", \"%s\", \"%s\", \"%s\", \"%s\", \"%s\"\n", Title, Categorie, Description, TypeContrat, Emplacement, NiveauEtude);
+
+    public String arffData() {
+        return String.format("\"%s\", \"%s\", \"%s\", \"%s\", \"%s\", \"%s\"\n", Title, Categorie, Description,
+                TypeContrat, Emplacement, NiveauEtude);
     }
-    public JSONObject getJson(){
+
+    public JSONObject getJson() {
         String jsonBody = String.format("""
-        {
-            "Title" : "%s",
-            "Emplacement" : "%s",
-            "Link" : "%s",
-            "Description" : "%s",
-            "Niveau d'education" : "%s",
-            "Type de contrat" : "%s",
-            "Categorie" : "%s",
-            "Exigences" : "%s"
-        }
-        """
-        , Title, Emplacement, OriginalLink, Description, NiveauEtude, TypeContrat, Categorie, Exigences);
+                {
+                    "Title" : "%s",
+                    "Emplacement" : "%s",
+                    "Link" : "%s",
+                    "Description" : "%s",
+                    "Niveau d'education" : "%s",
+                    "Type de contrat" : "%s",
+                    "Categorie" : "%s",
+                    "Exigences" : "%s"
+                }
+                """, Title, Emplacement, OriginalLink, Description, NiveauEtude, TypeContrat, Categorie, Exigences);
         return new JSONObject(jsonBody);
     }
 
-    public String getCSV(){
+    public String getCSV() {
         String csvBody = String.format("""
-            %s, %s, %s, %s, %s, %s
-        """, Title, Emplacement, OriginalLink, Description, NiveauEtude, Exigences);
+                    %s, %s, %s, %s, %s, %s
+                """, Title, Emplacement, OriginalLink, Description, NiveauEtude, Exigences);
         return csvBody;
     }
-    public static String csvHeader(){
+
+    public static String csvHeader() {
         return "Title, Emplacement, Lien, Description, Exigences\n";
     }
 
