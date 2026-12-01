@@ -95,7 +95,7 @@ public class ML {
 
         Instance testData = new DenseInstance(data.numAttributes());
         testData.setDataset(data);
-        testData.setValue(data.attribute("Description"), desc.toLowerCase().trim());
+        testData.setValue(data.attribute("Description"), Job.normalizeText(desc));
         testData.setValue(data.attribute("Niveau_education"), niv_etu.toLowerCase().trim());
         testData.setValue(data.attribute("Emplacement"), localisation.toLowerCase().trim());
         testData.setValue(data.attribute("Type_contrat"), contrat.toLowerCase().trim());

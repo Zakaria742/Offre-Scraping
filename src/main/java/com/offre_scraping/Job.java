@@ -9,16 +9,16 @@ import java.util.Set;
 import org.json.JSONObject;
 
 public class Job {
-    private String OriginalLink;
-    private String Title;
-    private String Emplacement;
-    private String DatePublication;
-    private ArrayList<String> Exigences;
-    private String NiveauEtude;
-    private String Description;
-    private String Publisher;
-    private String TypeContrat;
-    private String Categorie;
+    private final String OriginalLink;
+    private final String Title;
+    private final String Emplacement;
+    private final String DatePublication;
+    private final ArrayList<String> Exigences;
+    private final String NiveauEtude;
+    private final String Description;
+    private final String Publisher;
+    private final String TypeContrat;
+    private final String Categorie;
     private static Set<String> Categories = new LinkedHashSet<>();
 
     // private static Set<String> CANONICAL = new LinkedHashSet<>(Arrays.asList(
@@ -27,7 +27,7 @@ public class Job {
     //         "assistanat", "centre d'appels", "hotellerie", "tourisme",
     //         "sante", "logistique", "btp", "automobile", "agroalimentaire",
     //         "energie", "juridique", "enseignement", "immobilier", "autre"));
-    private static Set<String> CANONICAL = new LinkedHashSet<>(Arrays.asList(
+    private final static Set<String> CANONICAL = new LinkedHashSet<>(Arrays.asList(
         "autre"
     ));
 
@@ -38,7 +38,7 @@ public class Job {
         this.Title = Title.replace("\"", "\\\"").trim();
         this.Emplacement = Emplacement.toLowerCase();
         this.DatePublication = DatePublication;
-        this.Description = Normalizer.normalize(Description, Normalizer.Form.NFD).replaceAll("\\p{M}", "").replaceAll("[,.()-]", "").replace("\"", "\\\"").trim().toLowerCase();
+        this.Description = normalizeText(Description);
         this.Exigences = Exigences;
         this.Publisher = Publisher;
         this.NiveauEtude = NiveauEtude.toLowerCase();
@@ -47,7 +47,8 @@ public class Job {
         Categories.add(this.Categorie);
     }
 
-    public Job() {
+    public static String normalizeText(String text){
+        return Normalizer.normalize(text, Normalizer.Form.NFD).replaceAll("\\p{M}", "").replaceAll("[,.()-?_{}]", "").replace("\"", "\\\"").trim().toLowerCase();
     }
 
     public static String canonicalize(String raw) {
