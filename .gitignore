@@ -2,6 +2,7 @@
 *.csv
 *.arff
 *.txt
-*.txt
 .vscode
+*.db
+*.bin
 *.tmp
