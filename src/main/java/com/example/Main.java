@@ -5,28 +5,25 @@ import java.nio.file.Files;
 import java.util.ArrayList;
 
 import com.example.jobPortal.jobPortal;
-import com.example.mAnnonces.mAnnonces;
+import com.example.reKrute.reKrute;
 
 public class Main {
     public static void main(String[] args) throws Exception {
-        //reKrute rk = new reKrute(true);
-        mAnnonces an = new mAnnonces(true);
+        //mAnnonces an = new mAnnonces(true);
+        reKrute rk = new reKrute(true);
         jobPortal jp = new jobPortal(true);
 
-        ArrayList<Job> availableJobs = an.jobs();
-        //availableJobs.addAll(rk.jobs());
-        availableJobs.addAll(jp.jobs());
+        ArrayList<Job> availableJobs = jp.jobs();
+        availableJobs.addAll(rk.jobs());
+        //availableJobs.addAll(an.jobs());
 
         File arffFile = new File("listings.arff");
         String arffData = "";
         for(Job j: availableJobs){
-            try{
-                arffData += j.arffData();
-            }catch(Exception e){
-                continue;
-            }
+            arffData += j.arffData();
         }
         Files.write(arffFile.toPath(), (Job.arffHeader() + arffData).getBytes());
+
         ML ml = new ML("listings.arff");
 
     }

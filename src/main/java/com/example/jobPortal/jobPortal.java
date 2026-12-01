@@ -1,14 +1,14 @@
 package com.example.jobPortal;
 
-import com.example.Job;
 import java.io.IOException;
-import java.net.SocketTimeoutException;
 import java.util.ArrayList;
 
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import org.jsoup.select.Elements;
+
+import com.example.Job;
 
 //Class pour la website maroccain : https://www.jobportal.ma/
 
@@ -33,8 +33,6 @@ public class jobPortal {
                 }
                 emplois = portail.select("div[class='careerfy-joblisting-text']");
                 int i = 0;
-                int currentAnimIndex = 0;
-                char[] animArray = { '/', '-', '\\', '|' };
                 ArrayList<String> listLinks = new ArrayList<>();
                 for (Element emploi : emplois) {
                     listLinks.add(emploi.select("div[class='careerfy-list-option'] > * > a").attr("href"));
@@ -95,11 +93,16 @@ public class jobPortal {
                         Job newJob = new Job(link, Title, Emplacement, DatePublication, Exigences, Description, "",
                                 niveau_education, TypeContrat, Category);
                         emploiDispo.add(newJob);
-                        if (watch) {
-                            System.out.printf("\u001b[2J\u001b[HTotal jobs found : %d\n", totalJobs);
-                            System.out.printf("Current page : %d\n", currentPage);
-                            System.out.printf("\u001b[38;2;100;255;100m%c\u001b[0m Current job : %s\nCategorie : %s",
-                                    animArray[(currentAnimIndex = (currentAnimIndex + 1) % 4)], Title, Category);
+                         if(watch){
+
+                            System.out.println("\u001b[2J\u001b[H-----------------------------------------------------");
+                            System.out.println(" \u001b[2mLink : " + (siteLink + link) + "\u001b[0m");
+                            System.out.println("Titre :" + Title);
+                            System.out.println("Categorie : " + newJob.getCategorie());
+                            System.out.println("Contrat : " + TypeContrat);
+                            System.out.println("Niveau d'education : " + niveau_education);
+                            System.out.println("Ville : " + Emplacement);
+                            System.out.println("Description : " + Description);
                         }
                     } catch (Exception e) {
                         System.out.println(

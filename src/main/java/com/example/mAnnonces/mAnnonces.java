@@ -17,6 +17,12 @@ public class mAnnonces {
 
     public mAnnonces(boolean watch) {
         try {
+            Jsoup.connect(site).get();
+        } catch (Exception e) {
+            System.err.println("maroc annonce : Couldn't fetch the main site. Look like it's down");
+            return ;
+        }
+        try {
             int currentPage = 1;
             int totalJobs = 0;
             ArrayList<String> links = new ArrayList<>();

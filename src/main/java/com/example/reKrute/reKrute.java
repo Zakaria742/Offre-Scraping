@@ -1,7 +1,7 @@
 package com.example.reKrute;
 
-import com.example.Job;
 import java.io.IOException;
+import java.net.SocketTimeoutException;
 import java.net.URI;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -9,6 +9,7 @@ import java.util.HashSet;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+
 import org.json.JSONException;
 import org.json.JSONObject;
 import org.jsoup.Connection;
@@ -17,6 +18,8 @@ import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import org.jsoup.select.Elements;
+
+import com.example.Job;
 
 /**
  * Offres au Maroc : https://www.rekrute.com/offres-emploi-maroc.html.
@@ -52,8 +55,12 @@ public class reKrute {
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
                 break;
-            } catch (IOException e) {
-                System.err.println("ReKrute : page inaccessible " + pageUrl + " : " + e.getMessage());
+            }catch(SocketTimeoutException e){
+                System.err.println("Rekrute : page inaccessible " + pageUrl + " : " + e.getMessage());
+                continue;
+            } 
+            catch (IOException e) {
+                System.err.println("ReKrute : page E/S error " + pageUrl + " : " + e.getMessage());
                 break;
             }
 
@@ -101,22 +108,14 @@ public class reKrute {
     }
 
     private Document fetch(String url) throws IOException, InterruptedException {
-        long pause = 1000 - (System.currentTimeMillis() - lastRequest);
-        if (pause > 0) {
-            Thread.sleep(pause);
-        }
-        try {
-            Connection.Response response = Jsoup.connect(url)
-                    .userAgent("Mozilla/5.0 (compatible; OffreScraping/1.0)")
-                    .timeout(30000)
-                    .maxBodySize(5 * 1024 * 1024)
-                    .cookies(cookies)
-                    .execute();
-            cookies.putAll(response.cookies());
-            return response.parse();
-        } finally {
-            lastRequest = System.currentTimeMillis();
-        }
+
+        Connection.Response response = Jsoup.connect(url)
+                .timeout(3000)
+                .maxBodySize(5 * 1024 * 1024)
+                .cookies(cookies)
+                .execute();
+        cookies.putAll(response.cookies());
+        return response.parse();
     }
 
     /** Selecteurs verifies sur les fiches ReKrute du 18/10/2026. */

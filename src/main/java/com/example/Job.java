@@ -1,11 +1,11 @@
 package com.example;
 
+import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Set;
 import java.util.LinkedHashSet;
-import java.util.Locale.Category;
-import java.text.Normalizer;
+import java.util.Set;
+
 import org.json.JSONObject;
 
 public class Job {
@@ -57,7 +57,7 @@ public static String canonicalize(String raw) {
     String norm = Normalizer.normalize(first, Normalizer.Form.NFD)
                             .replaceAll("\\p{M}", "");
     for (String c : CANONICAL) {
-        if (norm.startsWith(c)) return c;
+        if (norm.contains(c)) return c;
     }
     return "autre";
 }
@@ -113,7 +113,7 @@ public static String canonicalize(String raw) {
 
                         @data
 
-                """, cats().toString().replace("[", "{").replace("]", "}"));
+                """, cats().toString().replace("[", "{\"").replace("]", "\"}").replace(",", "\","));
     }
 
     public String arffData() {
