@@ -69,6 +69,10 @@ public static String canonicalize(String raw) {
                 (Publisher.length() <= 0) ? "Not found" : Publisher);
     }
 
+    public String getOriginalLink() {
+        return OriginalLink;
+    }
+
     public String getTitle() {
         return Title;
     }
@@ -77,14 +81,24 @@ public static String canonicalize(String raw) {
         return Emplacement;
     }
 
-    public String getOriginalLink() {
-        return OriginalLink;
+    public String getDatePublication() {
+        return DatePublication;
     }
 
     public String getDescription() {
         return OriginalLink;
     }
 
+    public String getNiveauEtude(){
+        return NiveauEtude;
+    }
+    public String getPublisher(){
+        return Publisher;
+    }
+
+    public String getTypeContrat(){
+        return TypeContrat;
+    }
     public ArrayList<String> getExigences() {
         return Exigences;
     }
