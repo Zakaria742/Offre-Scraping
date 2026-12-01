@@ -10,8 +10,9 @@ import com.example.reKrute.reKrute;
 
 public class Main {
     public static void main(String[] args) throws Exception {
+        Database.init();
         //mAnnonces an = new mAnnonces(true);
-        reKrute rk = new reKrute(true);
+        reKrute rk = new reKrute(false);
         jobPortal jp = new jobPortal(true);
 
         ArrayList<Job> availableJobs = jp.jobs();

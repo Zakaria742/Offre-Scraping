@@ -23,13 +23,13 @@ public class Job {
     private int Id = 0;
     private static Set<String> Categories = new LinkedHashSet<>();
 
-    private static final Set<String> CANONICAL = new LinkedHashSet<>(Arrays.asList(
+    private static Set<String> CANONICAL = new LinkedHashSet<>(Arrays.asList(
             "commercial", "marketing", "distribution", "informatique",
             "ingenierie", "comptabilite", "banque", "audit", "rh",
             "assistanat", "centre d'appels", "hotellerie", "tourisme",
             "sante", "logistique", "btp", "automobile", "agroalimentaire",
             "energie", "juridique", "enseignement", "immobilier", "autre"));
-
+    // private static Set<String> CANONICAL = new LinkedHashSet<>();
 
     public Job(String OriginalLink, String Title, String Emplacement, String DatePublication,
             ArrayList<String> Exigences, String Description, String Publisher, String NiveauEtude, String TypeContrat,
@@ -51,16 +51,30 @@ public class Job {
     public Job() {
     }
 
-public static String canonicalize(String raw) {
-    if (raw == null || raw.trim().isEmpty()) return "autre";
-    String first = raw.split("[,./;]")[0].trim().toLowerCase();
-    String norm = Normalizer.normalize(first, Normalizer.Form.NFD)
-                            .replaceAll("\\p{M}", "");
-    for (String c : CANONICAL) {
-        if (norm.contains(c)) return c;
+    public String canonicalize(String raw) {
+        System.out.println(this.OriginalLink);
+        if (raw == null || raw.trim().isEmpty())
+            return "autre";
+        String[] categorie_split = raw.split("[,./;]");
+        for (String categorie : categorie_split) {
+            categorie = categorie.trim().toLowerCase();
+            if (categorie.isEmpty()) {
+                continue;
+            }
+
+            String norm = Normalizer.normalize(categorie, Normalizer.Form.NFD)
+                    .replaceAll("\\p{M}", "");
+
+            System.out.println("Current categorie word : " + norm);
+            for (String c : CANONICAL) {
+                if (norm.equals(c)) {
+                    return c;
+                }
+            }
+            CANONICAL.add(norm);
+        }
+        return "autre";
     }
-    return "autre";
-}
 
     public String toString() {
         return String.format(
@@ -89,16 +103,18 @@ public static String canonicalize(String raw) {
         return OriginalLink;
     }
 
-    public String getNiveauEtude(){
+    public String getNiveauEtude() {
         return NiveauEtude;
     }
-    public String getPublisher(){
+
+    public String getPublisher() {
         return Publisher;
     }
 
-    public String getTypeContrat(){
+    public String getTypeContrat() {
         return TypeContrat;
     }
+
     public ArrayList<String> getExigences() {
         return Exigences;
     }
@@ -127,7 +143,7 @@ public static String canonicalize(String raw) {
 
                         @data
 
-                """, cats().toString().replace("[", "{\"").replace("]", "\"}").replace(",", "\","));
+                """, cats().toString().replace("[", "{\"").replace("]", "\"}").replace(", ", "\",\""));
     }
 
     public String arffData() {

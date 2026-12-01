@@ -160,12 +160,12 @@ public class reKrute {
 
         String education = info(document, "Niveau d'étude");
         String contract = info(document, "Contrat");
-        String category = info(document, "Fonction");
+        String category = info(document, "Secteur");
         if (contract.isEmpty()) {
             contract = metadata.optString("employmentType", "").trim();
         }
         if (category.isEmpty()) {
-            category = info(document, "Secteur");
+            category = info(document, "Fonction");
         }
         String description = String.join(" ", section(document, "Poste"));
         if (description.isEmpty()) {
