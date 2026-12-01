@@ -34,7 +34,7 @@ Keep it a single flat table. No FTS5, no stats table — a few indexes (`categor
 ## 3. Package Layout
 
 ```
-com.example
+com.offre_scraping
 ├── Job.java                 model (fix getDescription() bug here)
 ├── Main.java                 CLI entry: run scrapers -> repo.saveAll (headless, no GUI dependency)
 ├── db/

@@ -1,4 +1,4 @@
-package com.example.reKrute;
+package com.offre_scraping.reKrute;
 
 import java.io.IOException;
 import java.net.SocketTimeoutException;
@@ -19,7 +19,7 @@ import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import org.jsoup.select.Elements;
 
-import com.example.Job;
+import com.offre_scraping.Job;
 
 /**
  * Offres au Maroc : https://www.rekrute.com/offres-emploi-maroc.html.
@@ -31,7 +31,6 @@ public class reKrute {
     private static final String SITE = "https://www.rekrute.com/offres-emploi-maroc.html";
     private final ArrayList<Job> emploiDispo = new ArrayList<>();
     private final Map<String, String> cookies = new HashMap<>();
-    private long lastRequest = 0;
 
     public reKrute(boolean watch) {
         this(watch, 198, Integer.MAX_VALUE);
@@ -192,8 +191,9 @@ public class reKrute {
         for (Element row : document.select(".jo-infoRow")) {
             if (row.select(".jo-infoLabel").text().equalsIgnoreCase(label)) {
                 Element values = row.selectFirst(".jo-infoValue span");
-                return values.text().isEmpty() ? row.select(".jo-infoItem").text()
-                        : values.text();
+                if(values != null){
+                    return values.text().isEmpty() ? row.select(".jo-infoItem").text() : values.text();
+                }
             }
         }
         return "Autre";

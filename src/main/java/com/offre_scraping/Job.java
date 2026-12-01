@@ -1,4 +1,4 @@
-package com.example;
+package com.offre_scraping;
 
 import java.text.Normalizer;
 import java.util.ArrayList;
@@ -19,17 +19,17 @@ public class Job {
     private String Publisher;
     private String TypeContrat;
     private String Categorie;
-    private static int Current_Id = 0;
-    private int Id = 0;
     private static Set<String> Categories = new LinkedHashSet<>();
 
+    // private static Set<String> CANONICAL = new LinkedHashSet<>(Arrays.asList(
+    //         "commercial", "marketing", "distribution", "informatique",
+    //         "ingenierie", "comptabilite", "banque", "audit", "rh",
+    //         "assistanat", "centre d'appels", "hotellerie", "tourisme",
+    //         "sante", "logistique", "btp", "automobile", "agroalimentaire",
+    //         "energie", "juridique", "enseignement", "immobilier", "autre"));
     private static Set<String> CANONICAL = new LinkedHashSet<>(Arrays.asList(
-            "commercial", "marketing", "distribution", "informatique",
-            "ingenierie", "comptabilite", "banque", "audit", "rh",
-            "assistanat", "centre d'appels", "hotellerie", "tourisme",
-            "sante", "logistique", "btp", "automobile", "agroalimentaire",
-            "energie", "juridique", "enseignement", "immobilier", "autre"));
-    // private static Set<String> CANONICAL = new LinkedHashSet<>();
+        "autre"
+    ));
 
     public Job(String OriginalLink, String Title, String Emplacement, String DatePublication,
             ArrayList<String> Exigences, String Description, String Publisher, String NiveauEtude, String TypeContrat,
@@ -38,12 +38,11 @@ public class Job {
         this.Title = Title.replace("\"", "\\\"").trim();
         this.Emplacement = Emplacement.toLowerCase();
         this.DatePublication = DatePublication;
-        this.Description = Description.replace("\"", "\\\"").trim().toLowerCase();
+        this.Description = Normalizer.normalize(Description, Normalizer.Form.NFD).replaceAll("\\p{M}", "").replaceAll("[,.()-]", "").replace("\"", "\\\"").trim().toLowerCase();
         this.Exigences = Exigences;
         this.Publisher = Publisher;
         this.NiveauEtude = NiveauEtude.toLowerCase();
         this.TypeContrat = TypeContrat.toLowerCase();
-        this.Id = Current_Id++;
         this.Categorie = canonicalize(Categorie);
         Categories.add(this.Categorie);
     }
@@ -51,11 +50,11 @@ public class Job {
     public Job() {
     }
 
-    public String canonicalize(String raw) {
-        System.out.println(this.OriginalLink);
+    public static String canonicalize(String raw) {
         if (raw == null || raw.trim().isEmpty())
             return "autre";
-        String[] categorie_split = raw.split("[,./;]");
+        String[] categorie_split = raw.split("[,./;-]");
+        String first = Normalizer.normalize(categorie_split[0].toLowerCase().trim(), Normalizer.Form.NFD).replaceAll("\\p{M}", "");
         for (String categorie : categorie_split) {
             categorie = categorie.trim().toLowerCase();
             if (categorie.isEmpty()) {
@@ -65,23 +64,27 @@ public class Job {
             String norm = Normalizer.normalize(categorie, Normalizer.Form.NFD)
                     .replaceAll("\\p{M}", "");
 
-            System.out.println("Current categorie word : " + norm);
-            for (String c : CANONICAL) {
-                if (norm.equals(c)) {
+            if (CANONICAL.contains(norm)) {
+                return norm;
+            }
+            for(String c: CANONICAL){
+                if(norm.contains(c)){
                     return c;
                 }
             }
             CANONICAL.add(norm);
         }
-        return "autre";
+        return first;
     }
 
+    @Override 
     public String toString() {
         return String.format(
                 "Original Link : %s\nTitle : %s\nEmplacement : %s\nDate de Publication : %s\nExigences : %s\nDescription : %s\nPublisher : %s\n",
                 OriginalLink, Title, Emplacement, DatePublication, Exigences, Description,
                 (Publisher.length() <= 0) ? "Not found" : Publisher);
     }
+
 
     public String getOriginalLink() {
         return OriginalLink;
@@ -134,7 +137,6 @@ public class Job {
     public static String arffHeader() {
         return String.format("""
                         @relation \"Job\"
-                        @attribute Titre string
                         @attribute Categorie %s
                         @attribute Description string
                         @attribute Type_contrat string
@@ -147,7 +149,7 @@ public class Job {
     }
 
     public String arffData() {
-        return String.format("\"%s\", \"%s\", \"%s\", \"%s\", \"%s\", \"%s\"\n", Title, Categorie, Description,
+        return String.format("\"%s\", \"%s\", \"%s\", \"%s\", \"%s\"\n", Categorie, Description,
                 TypeContrat, Emplacement, NiveauEtude);
     }
 

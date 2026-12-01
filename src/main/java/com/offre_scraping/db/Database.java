@@ -1,4 +1,4 @@
-package com.example.db;
+package com.offre_scraping.db;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -9,7 +9,7 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.example.Job;
+import com.offre_scraping.Job;
 
 /**
  * Minimal SQLite persistence: creates the schema and stores jobs.

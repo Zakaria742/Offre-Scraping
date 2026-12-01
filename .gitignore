@@ -2,11 +2,6 @@
 *.csv
 *.arff
 *.txt
-<<<<<<< HEAD
-*.bin
 *.txt
 .vscode
 *.tmp
-=======
-*.db
->>>>>>> ef7d860426f00fbfbf91eb2bd6d5168b8d629bfd
