@@ -46,6 +46,10 @@ public class Job {
                 OriginalLink, Title, Emplacement, DatePublication, Exigences, Description, (Publisher.length() <= 0) ? "Not found" : Publisher);
     }
 
+    public String getOriginalLink() {
+        return OriginalLink;
+    }
+
     public String getTitle() {
         return Title;
     }
@@ -54,17 +58,32 @@ public class Job {
         return Emplacement;
     }
 
-    public String getOriginalLink() {
-        return OriginalLink;
+    public String getDatePublication() {
+        return DatePublication;
     }
-
-    public String getDescription() {
-        return OriginalLink;
-    }
-
 
     public ArrayList<String> getExigences() {
         return Exigences;
+    }
+
+    public String getNiveauEtude() {
+        return NiveauEtude;
+    }
+
+    public String getDescription() {
+        return Description;
+    }
+
+    public String getPublisher() {
+        return Publisher;
+    }
+
+    public String getTypeContrat() {
+        return TypeContrat;
+    }
+
+    public String getCategorie() {
+        return Categorie;
     }
 
     public static Set<String> cats(){
