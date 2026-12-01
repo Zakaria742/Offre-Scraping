@@ -11,15 +11,17 @@
 <?import javafx.scene.layout.VBox?>
 
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.example.gui.ChartsController" spacing="12">
+      fx:controller="com.example.gui.ChartsController"
+      stylesheets="@style.css" styleClass="app-root"
+      spacing="12">
 
     <padding>
         <Insets top="16" right="16" bottom="16" left="16"/>
     </padding>
 
     <children>
-        <Label text="Statistiques" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
-        <Label fx:id="missingRateLabel" style="-fx-text-fill: #555;"/>
+        <Label text="Statistiques" styleClass="app-title"/>
+        <Label fx:id="missingRateLabel" styleClass="app-muted"/>
 
         <ProgressIndicator fx:id="loading" prefWidth="22" prefHeight="22"
                            visible="false" managed="false"/>
@@ -27,7 +29,7 @@
         <HBox spacing="16" VBox.vgrow="ALWAYS">
             <children>
                 <BarChart fx:id="categoryChart" title="Offres par catégorie" legendVisible="false"
-                          HBox.hgrow="ALWAYS">
+                          styleClass="chart-primary" HBox.hgrow="ALWAYS">
                     <xAxis>
                         <CategoryAxis/>
                     </xAxis>
@@ -37,7 +39,7 @@
                 </BarChart>
 
                 <BarChart fx:id="contractChart" title="Offres par type de contrat" legendVisible="false"
-                          HBox.hgrow="ALWAYS">
+                          styleClass="chart-secondary" HBox.hgrow="ALWAYS">
                     <xAxis>
                         <CategoryAxis/>
                     </xAxis>
@@ -50,7 +52,7 @@
 
         <HBox alignment="CENTER_RIGHT">
             <children>
-                <Button text="Retour à l'accueil" onAction="#onBack"/>
+                <Button text="Retour à l'accueil" onAction="#onBack" styleClass="button-secondary"/>
             </children>
         </HBox>
     </children>

@@ -14,16 +14,18 @@
 <?import javafx.scene.layout.VBox?>
 
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.example.gui.SearchController" spacing="12">
+      fx:controller="com.example.gui.SearchController"
+      stylesheets="@style.css" styleClass="app-root"
+      spacing="12">
 
     <padding>
         <Insets top="16" right="16" bottom="16" left="16"/>
     </padding>
 
     <children>
-        <Label text="Rechercher une offre" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+        <Label text="Rechercher une offre" styleClass="app-title"/>
 
-        <GridPane hgap="10" vgap="8">
+        <GridPane hgap="10" vgap="8" styleClass="form-panel">
             <columnConstraints>
                 <ColumnConstraints percentWidth="15"/>
                 <ColumnConstraints percentWidth="35"/>
@@ -55,11 +57,12 @@
 
         <HBox spacing="12" alignment="CENTER_LEFT">
             <children>
-                <Button text="Rechercher" onAction="#onSearch" defaultButton="true"/>
-                <Button text="Réinitialiser" onAction="#onReset"/>
+                <Button text="Rechercher" onAction="#onSearch" defaultButton="true"
+                        styleClass="button-primary"/>
+                <Button text="Réinitialiser" onAction="#onReset" styleClass="button-secondary"/>
                 <ProgressIndicator fx:id="loading" prefWidth="22" prefHeight="22"
                                    visible="false" managed="false"/>
-                <Label fx:id="statusLabel" style="-fx-text-fill: #555;"/>
+                <Label fx:id="statusLabel" styleClass="app-muted"/>
             </children>
         </HBox>
 
@@ -76,7 +79,7 @@
 
         <HBox alignment="CENTER_RIGHT">
             <children>
-                <Button text="Retour à l'accueil" onAction="#onBack"/>
+                <Button text="Retour à l'accueil" onAction="#onBack" styleClass="button-secondary"/>
             </children>
         </HBox>
     </children>
