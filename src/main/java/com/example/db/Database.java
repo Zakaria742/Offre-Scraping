@@ -1,5 +1,7 @@
 package com.example.db;
 
+import java.io.IOException;
+import java.io.InputStream;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
@@ -8,16 +10,27 @@ import java.sql.Statement;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Properties;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import com.example.Job;
 
 /**
  * Minimal SQLite persistence: creates the schema and stores jobs.
- * The database file is {@code jobs.db} in the working directory.
+ * The database file is resolved from {@code config.properties} ({@code db.path}),
+ * falling back to {@code jobs.db} in the working directory.
  */
 public final class Database {
 
-    private static final String URL = "jdbc:sqlite:jobs.db";
+    private static final Logger LOG = LoggerFactory.getLogger(Database.class);
+
+    private static final String DEFAULT_DB_PATH = "jobs.db";
+    private static final String CONFIG_RESOURCE = "config.properties";
+    private static final String DB_PATH_KEY = "db.path";
+
+    private static final String URL = resolveUrl();
 
     private static final String CREATE_TABLE = """
             CREATE TABLE IF NOT EXISTS jobs(
@@ -50,9 +63,34 @@ public final class Database {
     private Database() {
     }
 
+    private static String resolveUrl() {
+        try (InputStream in = Database.class.getClassLoader().getResourceAsStream(CONFIG_RESOURCE)) {
+            if (in == null) {
+                LOG.warn("'{}' not found on the classpath; falling back to '{}'", CONFIG_RESOURCE, DEFAULT_DB_PATH);
+                return "jdbc:sqlite:" + DEFAULT_DB_PATH;
+            }
+            Properties properties = new Properties();
+            properties.load(in);
+            String path = properties.getProperty(DB_PATH_KEY);
+            if (path == null || path.isBlank()) {
+                LOG.warn("'{}' missing from '{}'; falling back to '{}'", DB_PATH_KEY, CONFIG_RESOURCE, DEFAULT_DB_PATH);
+                return "jdbc:sqlite:" + DEFAULT_DB_PATH;
+            }
+            return "jdbc:sqlite:" + path.trim();
+        } catch (IOException e) {
+            LOG.warn("Could not read '{}'; falling back to '{}'", CONFIG_RESOURCE, DEFAULT_DB_PATH, e);
+            return "jdbc:sqlite:" + DEFAULT_DB_PATH;
+        }
+    }
+
+    /** Opens a new connection to the configured database. */
+    public static Connection getConnection() throws SQLException {
+        return DriverManager.getConnection(URL);
+    }
+
     /** Creates the table and indexes if they do not exist. */
     public static void init() throws SQLException {
-        try (Connection connection = DriverManager.getConnection(URL);
+        try (Connection connection = getConnection();
                 Statement statement = connection.createStatement()) {
             statement.execute(CREATE_TABLE);
             statement.execute("CREATE INDEX IF NOT EXISTS idx_jobs_categorie ON jobs(categorie)");
@@ -68,7 +106,7 @@ public final class Database {
      */
     public static int saveAll(List<Job> jobs) throws SQLException {
         int inserted = 0;
-        try (Connection connection = DriverManager.getConnection(URL);
+        try (Connection connection = getConnection();
                 PreparedStatement statement = connection.prepareStatement(INSERT_SQL)) {
             for (Job job : jobs) {
                 statement.setString(1, job.getOriginalLink());

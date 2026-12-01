@@ -1,13 +1,21 @@
 package com.example;
 
-import java.io.File;
-import java.nio.file.Files;
 import java.util.ArrayList;
 
 import com.example.db.Database;
+import com.example.db.JobRepository;
 import com.example.jobPortal.jobPortal;
 import com.example.mAnnonces.mAnnonces;
 
+/**
+ * CLI scraping entry point.
+ *
+ * <p>Run this to scrape and populate jobs.db:</p>
+ * <pre>mvn exec:java</pre>
+ *
+ * <p>This is the only place scraping runs. It must never reference JavaFX, and
+ * nothing in the GUI package may call into this class.</p>
+ */
 public class Main {
     public static void main(String[] args) throws Exception {
         Database.init();
@@ -19,20 +27,7 @@ public class Main {
         ArrayList<Job> availableJobs = jp.jobs();
         availableJobs.addAll(an.jobs());
 
-        int inserted = Database.saveAll(availableJobs);
+        int inserted = new JobRepository().saveAll(availableJobs);
         System.out.println(inserted + " job(s) saved to jobs.db");
-
-        File arffFile = new File("listings.arff");
-        String arffData = "";
-        for(Job j: availableJobs){
-            try{
-                arffData += j.arffData();
-            }catch(Exception e){
-                continue;
-            }
-        }
-        Files.write(arffFile.toPath(), (Job.arffHeader() + arffData).getBytes());
-        ML ml = new ML("listings.arff");
-
     }
 }

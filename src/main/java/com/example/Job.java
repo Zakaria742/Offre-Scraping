@@ -18,6 +18,11 @@ public class Job {
     private String Publisher;
     private String TypeContrat;
     private String Categorie;
+    private String PredictedCategorie;
+    private String Skills;
+    private int ExperienceYears;
+    private String Salary;
+    private String ScrapedAt;
     private static int Current_Id = 0;
     private int Id = 0;
     private static Set<String> Categories = new LinkedHashSet<>();
@@ -32,9 +37,9 @@ public class Job {
         this.Publisher = Publisher;
         this.NiveauEtude = NiveauEtude;
         this.TypeContrat = TypeContrat;
-        this.Categorie = Categorie;
+        this.Categorie = Categorie == null ? "" : Categorie.trim();
         this.Id = Current_Id++;
-        Categories.add("\"" + Categorie.trim() + "\"");
+        Categories.add("\"" + this.Categorie + "\"");
     }
 
     public Job() {
@@ -86,6 +91,94 @@ public class Job {
         return Categorie;
     }
 
+    public int getId() {
+        return Id;
+    }
+
+    public void setId(int id) {
+        this.Id = id;
+    }
+
+    public void setOriginalLink(String originalLink) {
+        this.OriginalLink = originalLink;
+    }
+
+    public void setTitle(String title) {
+        this.Title = title;
+    }
+
+    public void setEmplacement(String emplacement) {
+        this.Emplacement = emplacement;
+    }
+
+    public void setDatePublication(String datePublication) {
+        this.DatePublication = datePublication;
+    }
+
+    public void setExigences(ArrayList<String> exigences) {
+        this.Exigences = exigences;
+    }
+
+    public void setNiveauEtude(String niveauEtude) {
+        this.NiveauEtude = niveauEtude;
+    }
+
+    public void setDescription(String description) {
+        this.Description = description;
+    }
+
+    public void setPublisher(String publisher) {
+        this.Publisher = publisher;
+    }
+
+    public void setTypeContrat(String typeContrat) {
+        this.TypeContrat = typeContrat;
+    }
+
+    public void setCategorie(String categorie) {
+        this.Categorie = categorie;
+    }
+
+    public String getPredictedCategorie() {
+        return PredictedCategorie;
+    }
+
+    public void setPredictedCategorie(String predictedCategorie) {
+        this.PredictedCategorie = predictedCategorie;
+    }
+
+    public String getSkills() {
+        return Skills;
+    }
+
+    public void setSkills(String skills) {
+        this.Skills = skills;
+    }
+
+    public int getExperienceYears() {
+        return ExperienceYears;
+    }
+
+    public void setExperienceYears(int experienceYears) {
+        this.ExperienceYears = experienceYears;
+    }
+
+    public String getSalary() {
+        return Salary;
+    }
+
+    public void setSalary(String salary) {
+        this.Salary = salary;
+    }
+
+    public String getScrapedAt() {
+        return ScrapedAt;
+    }
+
+    public void setScrapedAt(String scrapedAt) {
+        this.ScrapedAt = scrapedAt;
+    }
+
     public static Set<String> cats(){
         return Categories;
     }
@@ -108,7 +201,8 @@ public class Job {
         """, cats().toString().replace("[", "{").replace("]", "}"));
     }
     public String arffData(){
-        return String.format("\"%s\", \"%s\", \"%s\", \"%s\", \"%s\", \"%s\"\n", Title, Categorie, Description, TypeContrat, Emplacement, NiveauEtude);
+        String categorie = Categorie == null ? "" : Categorie.trim();
+        return String.format("\"%s\", \"%s\", \"%s\", \"%s\", \"%s\", \"%s\"\n", Title, categorie, Description, TypeContrat, Emplacement, NiveauEtude);
     }
     public JSONObject getJson(){
         String jsonBody = String.format("""
