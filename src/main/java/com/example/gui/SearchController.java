@@ -28,6 +28,7 @@ import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.Region;
 
 public class SearchController {
 
@@ -62,6 +63,30 @@ public class SearchController {
             Job job = cell.getValue();
             return new ReadOnlyStringWrapper(
                     CategoryRules.displayCategory(job.getCategorie(), job.getPredictedCategorie()));
+        });
+        categoryCol.setCellFactory(column -> new TableCell<>() {
+            private final Label badge = new Label();
+
+            {
+                badge.getStyleClass().add("category-badge");
+                badge.setMaxWidth(Region.USE_PREF_SIZE);
+            }
+
+            @Override
+            protected void updateItem(String value, boolean empty) {
+                super.updateItem(value, empty);
+                if (empty || value == null || value.isBlank()) {
+                    setGraphic(null);
+                    setText(null);
+                } else if (value.endsWith(" (prédite)")) {
+                    badge.setText(value);
+                    setGraphic(badge);
+                    setText(null);
+                } else {
+                    setGraphic(null);
+                    setText(value);
+                }
+            }
         });
 
         linkCol.setCellValueFactory(cell -> new ReadOnlyStringWrapper(safe(cell.getValue().getOriginalLink())));

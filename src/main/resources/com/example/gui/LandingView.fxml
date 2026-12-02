@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.HBox?>
@@ -9,21 +8,30 @@
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.example.gui.LandingController"
       stylesheets="@style.css" styleClass="landing-root"
-      alignment="CENTER" spacing="18">
+      alignment="CENTER">
 
-    <padding>
-        <Insets top="40" right="40" bottom="40" left="40"/>
-    </padding>
+    <children>
+        <VBox styleClass="card, card-hero, gap-lg" alignment="CENTER" maxWidth="760">
+            <children>
+                <VBox styleClass="gap-sm" alignment="CENTER">
+                    <children>
+                        <Label text="Offre-Scraping" styleClass="landing-title"/>
+                        <Label text="Collecte et classification des offres d'emploi au Maroc"
+                               styleClass="app-subtitle" wrapText="true" textAlignment="CENTER"/>
+                        <Label text="Explorez les offres déjà collectées, filtrez-les et visualisez les statistiques."
+                               styleClass="app-muted" wrapText="true" textAlignment="CENTER"/>
+                    </children>
+                </VBox>
 
-    <Label text="Offre-Scraping" styleClass="landing-title"/>
-    <Label text="Collecte et classification des offres d'emploi au Maroc"
-           styleClass="app-subtitle"/>
-    <Label text="Explorez les offres déjà collectées, filtrez-les et visualisez les statistiques."
-           styleClass="app-muted"/>
-
-    <HBox alignment="CENTER" spacing="16">
-        <Button text="Rechercher une offre" onAction="#onSearch" styleClass="button-primary"/>
-        <Button text="Voir les statistiques" onAction="#onCharts" styleClass="button-primary"/>
-    </HBox>
-
+                <HBox alignment="CENTER" styleClass="gap-md">
+                    <children>
+                        <Button text="Rechercher une offre" onAction="#onSearch"
+                                styleClass="button-primary, button-lg"/>
+                        <Button text="Voir les statistiques" onAction="#onCharts"
+                                styleClass="button-secondary, button-lg"/>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </children>
 </VBox>

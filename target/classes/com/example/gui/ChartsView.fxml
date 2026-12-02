@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.chart.BarChart?>
 <?import javafx.scene.chart.CategoryAxis?>
 <?import javafx.scene.chart.NumberAxis?>
@@ -12,48 +11,68 @@
 
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.example.gui.ChartsController"
-      stylesheets="@style.css" styleClass="app-root"
-      spacing="12">
-
-    <padding>
-        <Insets top="16" right="16" bottom="16" left="16"/>
-    </padding>
+      stylesheets="@style.css" styleClass="app-root">
 
     <children>
-        <Label text="Statistiques" styleClass="app-title"/>
-        <Label fx:id="missingRateLabel" styleClass="app-muted"/>
-
-        <ProgressIndicator fx:id="loading" prefWidth="22" prefHeight="22"
-                           visible="false" managed="false"/>
-
-        <HBox spacing="16" VBox.vgrow="ALWAYS">
+        <VBox styleClass="card, gap-lg" VBox.vgrow="ALWAYS">
             <children>
-                <BarChart fx:id="categoryChart" title="Offres par catégorie" legendVisible="false"
-                          styleClass="chart-primary" HBox.hgrow="ALWAYS">
-                    <xAxis>
-                        <CategoryAxis/>
-                    </xAxis>
-                    <yAxis>
-                        <NumberAxis label="Nombre d'offres"/>
-                    </yAxis>
-                </BarChart>
+                <VBox styleClass="gap-sm">
+                    <children>
+                        <Label text="Statistiques" styleClass="app-title"/>
+                        <HBox styleClass="gap-md" alignment="CENTER_LEFT">
+                            <children>
+                                <Label fx:id="missingRateLabel" styleClass="stat-callout"
+                                       wrapText="true" HBox.hgrow="ALWAYS"/>
+                                <ProgressIndicator fx:id="loading" prefWidth="24" prefHeight="24"
+                                                   visible="false" managed="false"/>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
 
-                <BarChart fx:id="contractChart" title="Offres par type de contrat" legendVisible="false"
-                          styleClass="chart-secondary" HBox.hgrow="ALWAYS">
-                    <xAxis>
-                        <CategoryAxis/>
-                    </xAxis>
-                    <yAxis>
-                        <NumberAxis label="Nombre d'offres"/>
-                    </yAxis>
-                </BarChart>
-            </children>
-        </HBox>
+                <HBox styleClass="gap-lg" VBox.vgrow="ALWAYS">
+                    <children>
+                        <VBox styleClass="card-chart" HBox.hgrow="ALWAYS" maxWidth="Infinity" maxHeight="Infinity">
+                            <children>
+                                <BarChart fx:id="categoryChart" title="Offres par catégorie"
+                                          legendVisible="false" styleClass="chart-primary"
+                                          maxWidth="Infinity" maxHeight="Infinity"
+                                          VBox.vgrow="ALWAYS">
+                                    <xAxis>
+                                        <CategoryAxis/>
+                                    </xAxis>
+                                    <yAxis>
+                                        <NumberAxis label="Nombre d'offres"/>
+                                    </yAxis>
+                                </BarChart>
+                            </children>
+                        </VBox>
 
-        <HBox alignment="CENTER_RIGHT">
-            <children>
-                <Button text="Retour à l'accueil" onAction="#onBack" styleClass="button-secondary"/>
+                        <VBox styleClass="card-chart" HBox.hgrow="ALWAYS" maxWidth="Infinity" maxHeight="Infinity">
+                            <children>
+                                <BarChart fx:id="contractChart" title="Offres par type de contrat"
+                                          legendVisible="false" styleClass="chart-secondary"
+                                          maxWidth="Infinity" maxHeight="Infinity"
+                                          VBox.vgrow="ALWAYS">
+                                    <xAxis>
+                                        <CategoryAxis/>
+                                    </xAxis>
+                                    <yAxis>
+                                        <NumberAxis label="Nombre d'offres"/>
+                                    </yAxis>
+                                </BarChart>
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+
+                <HBox alignment="CENTER_RIGHT">
+                    <children>
+                        <Button text="Retour à l'accueil" onAction="#onBack"
+                                styleClass="button-secondary"/>
+                    </children>
+                </HBox>
             </children>
-        </HBox>
+        </VBox>
     </children>
 </VBox>

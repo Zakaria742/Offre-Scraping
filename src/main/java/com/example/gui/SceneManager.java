@@ -5,11 +5,13 @@ import java.io.IOException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import javafx.animation.FadeTransition;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 
 /** Owns the single window and swaps the three FXML views. */
 public final class SceneManager {
@@ -19,6 +21,7 @@ public final class SceneManager {
     private static final String TITLE = "Offre-Scraping — Offres d'emploi au Maroc";
     private static final int WIDTH = 1280;
     private static final int HEIGHT = 720;
+    private static final Duration FADE = Duration.millis(180);
 
     private static final String LANDING_VIEW = "/com/example/gui/LandingView.fxml";
     private static final String SEARCH_VIEW = "/com/example/gui/SearchView.fxml";
@@ -64,6 +67,11 @@ public final class SceneManager {
             FXMLLoader loader = new FXMLLoader(SceneManager.class.getResource(resource));
             Parent root = loader.load();
             stage.setScene(new Scene(root, WIDTH, HEIGHT));
+            root.setOpacity(0);
+            FadeTransition fade = new FadeTransition(FADE, root);
+            fade.setFromValue(0);
+            fade.setToValue(1);
+            fade.play();
             stage.show();
         } catch (IOException e) {
             LOG.error("Failed to load view: {}", resource, e);
