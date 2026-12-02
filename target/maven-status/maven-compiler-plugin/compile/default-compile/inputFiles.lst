@@ -1,8 +1,15 @@
-/home/bouali-younes/Desktop/All_in_one/ENSA Kenitra/S3/java/project/Offre-Scraping/src/main/java/com/example/Job.java
-/home/bouali-younes/Desktop/All_in_one/ENSA Kenitra/S3/java/project/Offre-Scraping/src/main/java/com/example/mAnnonces/mAnnonces.java
-/home/bouali-younes/Desktop/All_in_one/ENSA Kenitra/S3/java/project/Offre-Scraping/src/main/java/com/example/jobSquare/jobSquare.java
-/home/bouali-younes/Desktop/All_in_one/ENSA Kenitra/S3/java/project/Offre-Scraping/src/main/java/com/example/jobPortal/jobPortal.java
-/home/bouali-younes/Desktop/All_in_one/ENSA Kenitra/S3/java/project/Offre-Scraping/src/main/java/com/example/db/Database.java
-/home/bouali-younes/Desktop/All_in_one/ENSA Kenitra/S3/java/project/Offre-Scraping/src/main/java/com/example/reKrute/reKrute.java
-/home/bouali-younes/Desktop/All_in_one/ENSA Kenitra/S3/java/project/Offre-Scraping/src/main/java/com/example/ML.java
-/home/bouali-younes/Desktop/All_in_one/ENSA Kenitra/S3/java/project/Offre-Scraping/src/main/java/com/example/Main.java
+/home/aira/Projects/School/Second year/S1/Programmation Java/Mini-Projet/java-jsoup1/src/main/java/com/offre_scraping/Job.java
+/home/aira/Projects/School/Second year/S1/Programmation Java/Mini-Projet/java-jsoup1/src/main/java/com/offre_scraping/ML.java
+/home/aira/Projects/School/Second year/S1/Programmation Java/Mini-Projet/java-jsoup1/src/main/java/com/offre_scraping/Main.java
+/home/aira/Projects/School/Second year/S1/Programmation Java/Mini-Projet/java-jsoup1/src/main/java/com/offre_scraping/db/CategoryRules.java
+/home/aira/Projects/School/Second year/S1/Programmation Java/Mini-Projet/java-jsoup1/src/main/java/com/offre_scraping/db/Database.java
+/home/aira/Projects/School/Second year/S1/Programmation Java/Mini-Projet/java-jsoup1/src/main/java/com/offre_scraping/db/JobRepository.java
+/home/aira/Projects/School/Second year/S1/Programmation Java/Mini-Projet/java-jsoup1/src/main/java/com/offre_scraping/db/RepositoryException.java
+/home/aira/Projects/School/Second year/S1/Programmation Java/Mini-Projet/java-jsoup1/src/main/java/com/offre_scraping/gui/App.java
+/home/aira/Projects/School/Second year/S1/Programmation Java/Mini-Projet/java-jsoup1/src/main/java/com/offre_scraping/gui/ChartsController.java
+/home/aira/Projects/School/Second year/S1/Programmation Java/Mini-Projet/java-jsoup1/src/main/java/com/offre_scraping/gui/LandingController.java
+/home/aira/Projects/School/Second year/S1/Programmation Java/Mini-Projet/java-jsoup1/src/main/java/com/offre_scraping/gui/SceneManager.java
+/home/aira/Projects/School/Second year/S1/Programmation Java/Mini-Projet/java-jsoup1/src/main/java/com/offre_scraping/gui/SearchController.java
+/home/aira/Projects/School/Second year/S1/Programmation Java/Mini-Projet/java-jsoup1/src/main/java/com/offre_scraping/jobPortal/jobPortal.java
+/home/aira/Projects/School/Second year/S1/Programmation Java/Mini-Projet/java-jsoup1/src/main/java/com/offre_scraping/mAnnonces/mAnnonces.java
+/home/aira/Projects/School/Second year/S1/Programmation Java/Mini-Projet/java-jsoup1/src/main/java/com/offre_scraping/reKrute/reKrute.java

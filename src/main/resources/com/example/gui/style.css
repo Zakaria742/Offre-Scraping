@@ -1,0 +1,271 @@
+/*
+ * Offre-Scraping — shared blue/white theme.
+ * JavaFX CSS has no custom properties, so the palette is defined once here and
+ * reused by literal value. Change these and the whole app follows.
+ *
+ * PALETTE
+ *   PRIMARY        #1565C0   headers, primary buttons, chart bars, table header
+ *   ACCENT         #0D47A1   hover/pressed + dark-blue text on white
+ *   PRIMARY_LIGHT  #42A5F5   second chart's bars (same blue family)
+ *   LIGHT_BLUE     #E3F2FD   secondary hover, alternating rows, grid lines
+ *   LIGHT_BLUE_2   #BBDEFB   selected row, pressed secondary button
+ *   BORDER_BLUE    #90CAF9   input/table borders
+ *   WHITE          #FFFFFF   main background, cards, inputs
+ *   NEAR_WHITE     #FAFAFA   landing background
+ *   TEXT           #212121   body text
+ *   MUTED          #546E7A   secondary text, axis tick labels
+ *   PLACEHOLDER    #90A4AE   empty text-field prompt
+ */
+
+.root {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #212121;
+}
+
+.landing-root {
+    -fx-background-color: #FAFAFA;
+}
+
+.app-root {
+    -fx-background-color: #FFFFFF;
+}
+
+.label {
+    -fx-text-fill: #212121;
+}
+
+.app-title {
+    -fx-text-fill: #1565C0;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.landing-title {
+    -fx-text-fill: #1565C0;
+    -fx-font-size: 42px;
+    -fx-font-weight: bold;
+}
+
+.app-subtitle {
+    -fx-text-fill: #0D47A1;
+    -fx-font-size: 17px;
+}
+
+.app-muted {
+    -fx-text-fill: #546E7A;
+    -fx-font-size: 13px;
+}
+
+/* ---------- Buttons (shared across all screens) ---------- */
+.button {
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-padding: 8 18 8 18;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.button-primary {
+    -fx-background-color: #1565C0;
+    -fx-text-fill: #FFFFFF;
+    -fx-border-color: transparent;
+}
+
+.button-primary:hover {
+    -fx-background-color: #0D47A1;
+}
+
+.button-primary:pressed {
+    -fx-background-color: #0D47A1;
+}
+
+.button-secondary {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #1565C0;
+    -fx-border-color: #1565C0;
+    -fx-border-width: 1.5;
+}
+
+.button-secondary:hover {
+    -fx-background-color: #E3F2FD;
+    -fx-text-fill: #0D47A1;
+    -fx-border-color: #0D47A1;
+}
+
+.button-secondary:pressed {
+    -fx-background-color: #BBDEFB;
+}
+
+/* ---------- Inputs ---------- */
+.form-panel {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #90CAF9;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 14;
+}
+
+.text-field,
+.combo-box {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #90CAF9;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-text-fill: #212121;
+}
+
+.text-field:focused,
+.combo-box:focused {
+    -fx-border-color: #1565C0;
+    -fx-border-width: 1.5;
+}
+
+.text-field {
+    -fx-prompt-text-fill: #90A4AE;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: #212121;
+}
+
+.combo-box .arrow {
+    -fx-background-color: #1565C0;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #90CAF9;
+}
+
+.combo-box-popup .list-cell {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #212121;
+}
+
+.combo-box-popup .list-cell:filled:hover {
+    -fx-background-color: #E3F2FD;
+}
+
+.combo-box-popup .list-cell:filled:selected {
+    -fx-background-color: #BBDEFB;
+    -fx-text-fill: #212121;
+}
+
+/* ---------- Results table ---------- */
+.table-view {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #90CAF9;
+    -fx-border-width: 1;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #1565C0;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+}
+
+.table-view .table-row-cell {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #212121;
+}
+
+.table-view .table-row-cell:odd {
+    -fx-background-color: #E3F2FD;
+}
+
+.table-view .table-row-cell:filled:hover {
+    -fx-background-color: #E3F2FD;
+}
+
+.table-view .table-row-cell:filled:selected {
+    -fx-background-color: #BBDEFB;
+    -fx-text-fill: #212121;
+}
+
+.table-view .table-cell {
+    -fx-text-fill: #212121;
+    -fx-border-color: transparent;
+}
+
+.table-view .table-row-cell:selected .table-cell {
+    -fx-text-fill: #212121;
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: #546E7A;
+}
+
+.hyperlink {
+    -fx-text-fill: #1565C0;
+    -fx-border-color: transparent;
+}
+
+.hyperlink:hover {
+    -fx-text-fill: #0D47A1;
+    -fx-underline: true;
+}
+
+.hyperlink:visited {
+    -fx-text-fill: #1565C0;
+}
+
+/* ---------- Charts ---------- */
+.chart {
+    -fx-background-color: #FFFFFF;
+}
+
+.chart-plot-background {
+    -fx-background-color: #FFFFFF;
+}
+
+.chart-title {
+    -fx-text-fill: #1565C0;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.axis {
+    -fx-tick-label-fill: #546E7A;
+    -fx-tick-label-font-size: 10px;
+}
+
+.axis .axis-label {
+    -fx-text-fill: #212121;
+}
+
+.chart-horizontal-grid-lines,
+.chart-vertical-grid-lines {
+    -fx-stroke: #E3F2FD;
+}
+
+.default-color0.chart-bar {
+    -fx-bar-fill: #1565C0;
+}
+
+.chart-secondary .default-color0.chart-bar {
+    -fx-bar-fill: #42A5F5;
+}
+
+.chart-bar:hover {
+    -fx-bar-fill: #0D47A1;
+}
+
+.chart-secondary .default-color0.chart-bar:hover {
+    -fx-bar-fill: #1565C0;
+}
+
+.progress-indicator {
+    -fx-progress-color: #1565C0;
+}

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.offre_scraping.gui.SearchController"
+      stylesheets="@style.css" styleClass="app-root"
+      spacing="12">
+
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <children>
+        <Label text="Rechercher une offre" styleClass="app-title"/>
+
+        <GridPane hgap="10" vgap="8" styleClass="form-panel">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="15"/>
+                <ColumnConstraints percentWidth="35"/>
+                <ColumnConstraints percentWidth="15"/>
+                <ColumnConstraints percentWidth="35"/>
+            </columnConstraints>
+            <children>
+                <Label text="Catégorie" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <ComboBox fx:id="categorieBox" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                <Label text="Ville" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                <ComboBox fx:id="villeBox" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+                <Label text="Type de contrat" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <ComboBox fx:id="contratBox" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                <Label text="Niveau d'étude" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                <ComboBox fx:id="niveauBox" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+                <Label text="Entreprise" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <TextField fx:id="entrepriseField" promptText="Nom de l'entreprise"
+                           GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                <Label text="Mot-clé" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+                <TextField fx:id="keywordField" promptText="Titre ou description"
+                           GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+            </children>
+        </GridPane>
+
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <children>
+                <Button text="Rechercher" onAction="#onSearch" defaultButton="true"
+                        styleClass="button-primary"/>
+                <Button text="Réinitialiser" onAction="#onReset" styleClass="button-secondary"/>
+                <ProgressIndicator fx:id="loading" prefWidth="22" prefHeight="22"
+                                   visible="false" managed="false"/>
+                <Label fx:id="statusLabel" styleClass="app-muted"/>
+            </children>
+        </HBox>
+
+        <TableView fx:id="resultsTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="titleCol" text="Titre" prefWidth="230"/>
+                <TableColumn fx:id="companyCol" text="Entreprise" prefWidth="150"/>
+                <TableColumn fx:id="cityCol" text="Ville" prefWidth="120"/>
+                <TableColumn fx:id="contractCol" text="Contrat" prefWidth="110"/>
+                <TableColumn fx:id="categoryCol" text="Catégorie" prefWidth="180"/>
+                <TableColumn fx:id="linkCol" text="Lien" prefWidth="110"/>
+            </columns>
+        </TableView>
+
+        <HBox alignment="CENTER_RIGHT">
+            <children>
+                <Button text="Retour à l'accueil" onAction="#onBack" styleClass="button-secondary"/>
+            </children>
+        </HBox>
+    </children>
+</VBox>

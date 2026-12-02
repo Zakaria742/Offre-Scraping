@@ -4,33 +4,31 @@ import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Set;
 
 import org.json.JSONObject;
 
 public class Job {
-    private final String OriginalLink;
-    private final String Title;
-    private final String Emplacement;
-    private final String DatePublication;
-    private final ArrayList<String> Exigences;
-    private final String NiveauEtude;
-    private final String Description;
-    private final String Publisher;
-    private final String TypeContrat;
-    private final String Categorie;
+    private String OriginalLink;
+    private String Title;
+    private String Emplacement;
+    private String DatePublication;
+    private ArrayList<String> Exigences;
+    private String NiveauEtude;
+    private String Description;
+    private String Publisher;
+    private String TypeContrat;
+    private String Categorie;
+    private int id;
+    private static int current_id;
     private static Set<String> Categories = new LinkedHashSet<>();
 
-    // private static Set<String> CANONICAL = new LinkedHashSet<>(Arrays.asList(
-    //         "commercial", "marketing", "distribution", "informatique",
-    //         "ingenierie", "comptabilite", "banque", "audit", "rh",
-    //         "assistanat", "centre d'appels", "hotellerie", "tourisme",
-    //         "sante", "logistique", "btp", "automobile", "agroalimentaire",
-    //         "energie", "juridique", "enseignement", "immobilier", "autre"));
-    private final static Set<String> CANONICAL = new LinkedHashSet<>(Arrays.asList(
-        "autre"
-    ));
+    private final static Set<String> CANONICAL = new LinkedHashSet<>(Arrays.asList("autre"));
+    private final static Set<String> EDUCATION_LEVEL = new LinkedHashSet<>(Arrays.asList("pas important"));
+    public Job(){
 
+    }
     public Job(String OriginalLink, String Title, String Emplacement, String DatePublication,
             ArrayList<String> Exigences, String Description, String Publisher, String NiveauEtude, String TypeContrat,
             String Categorie) {
@@ -43,19 +41,22 @@ public class Job {
         this.Publisher = Publisher;
         this.NiveauEtude = NiveauEtude.toLowerCase();
         this.TypeContrat = TypeContrat.toLowerCase();
+        this.id = current_id++;
         this.Categorie = canonicalize(Categorie);
         Categories.add(this.Categorie);
     }
 
-    public static String normalizeText(String text){
-        return Normalizer.normalize(text, Normalizer.Form.NFD).replaceAll("\\p{M}", "").replaceAll("[,.()-?_{}]", "").replace("\"", "\\\"").trim().toLowerCase();
+    public static String normalizeText(String text) {
+        return Normalizer.normalize(text, Normalizer.Form.NFD).replaceAll("\\p{M}", "").replaceAll("[,.()-?_{}]", "")
+                .replace("\"", "\\\"").trim().toLowerCase();
     }
 
     public static String canonicalize(String raw) {
         if (raw == null || raw.trim().isEmpty())
             return "autre";
         String[] categorie_split = raw.split("[,./;-]");
-        String first = Normalizer.normalize(categorie_split[0].toLowerCase().trim(), Normalizer.Form.NFD).replaceAll("\\p{M}", "");
+        String first = Normalizer.normalize(categorie_split[0].toLowerCase().trim(), Normalizer.Form.NFD)
+                .replaceAll("\\p{M}", "");
         for (String categorie : categorie_split) {
             categorie = categorie.trim().toLowerCase();
             if (categorie.isEmpty()) {
@@ -68,8 +69,8 @@ public class Job {
             if (CANONICAL.contains(norm)) {
                 return norm;
             }
-            for(String c: CANONICAL){
-                if(norm.contains(c)){
+            for (String c : CANONICAL) {
+                if (norm.contains(c)) {
                     return c;
                 }
             }
@@ -78,14 +79,40 @@ public class Job {
         return first;
     }
 
-    @Override 
+    public static String canonilizeEducationLevel(String text){
+        if(text == null || text.equals("null") || text.trim().isEmpty()){
+            return "pas important";
+        }
+        List<String> word_split = Arrays.asList(text.toLowerCase().trim().split(" ").toString());
+        ArrayList<String> level = new ArrayList<>();            
+        for(String word: word_split){
+            if(word.matches("\\d+")){
+                level.add(word);
+            }else if(word.matches("bac")){
+                level.add("bac");
+            }else if(word.contains("plus") || word.contains("+")){
+                level.add("+");
+            }
+
+        }
+
+        if(level.get(0).equals("bac")){
+            String res = String.join("", level); 
+            EDUCATION_LEVEL.add(res);
+            return res;
+        }
+
+        return "pas important";
+
+    }
+
+    @Override
     public String toString() {
         return String.format(
                 "Original Link : %s\nTitle : %s\nEmplacement : %s\nDate de Publication : %s\nExigences : %s\nDescription : %s\nPublisher : %s\n",
                 OriginalLink, Title, Emplacement, DatePublication, Exigences, Description,
                 (Publisher.length() <= 0) ? "Not found" : Publisher);
     }
-
 
     public String getOriginalLink() {
         return OriginalLink;
@@ -125,6 +152,50 @@ public class Job {
 
     public String getCategorie() {
         return this.Categorie;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public void setOriginalLink(String originalLink) {
+        this.OriginalLink = originalLink;
+    }
+
+    public void setTitle(String title) {
+        this.Title = title;
+    }
+
+    public void setEmplacement(String emplacement) {
+        this.Emplacement = emplacement;
+    }
+
+    public void setDatePublication(String datePublication) {
+        this.DatePublication = datePublication;
+    }
+
+    public void setExigences(ArrayList<String> exigences) {
+        this.Exigences = exigences;
+    }
+
+    public void setNiveauEtude(String niveauEtude) {
+        this.NiveauEtude = niveauEtude;
+    }
+
+    public void setDescription(String description) {
+        this.Description = description;
+    }
+
+    public void setPublisher(String publisher) {
+        this.Publisher = publisher;
+    }
+
+    public void setTypeContrat(String typeContrat) {
+        this.TypeContrat = typeContrat;
+    }
+
+    public void setCategorie(String categorie) {
+        this.Categorie = categorie;
     }
 
     public static Set<String> cats() {
