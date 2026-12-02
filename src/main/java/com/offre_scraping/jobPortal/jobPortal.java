@@ -37,7 +37,7 @@ public class jobPortal {
                     }
                     String link = listLinks.get(i++);
                     try {
-                        Element annonce = Jsoup.connect(link).timeout(3000).get().selectFirst("div[id^='pageid']");
+                        Element annonce = Jsoup.connect(link).timeout(10000).get().selectFirst("div[id^='pageid']");
                         if(annonce == null){
                             continue;
                         }

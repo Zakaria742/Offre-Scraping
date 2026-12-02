@@ -37,7 +37,7 @@ public class mAnnonces {
                     }
                     try {
 
-                        Document annoncement = Jsoup.connect(site + link).timeout(3000).get();
+                        Document annoncement = Jsoup.connect(site + link).timeout(10000).get();
                         links.add(link);
 
                         Element ExigencesElement = annoncement.selectFirst("ul[id='extraQuestionName']");

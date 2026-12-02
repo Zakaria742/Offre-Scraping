@@ -1,8 +1,4 @@
 package com.offre_scraping;
-// import java.util.ArrayList;
-// import com.offre_scraping.jobPortal.jobPortal;
-// import com.offre_scraping.mAnnonces.mAnnonces;
-// import com.offre_scraping.reKrute.reKrute;
 
 import java.io.File;
 import java.nio.file.Files;
@@ -29,18 +25,18 @@ public class Main {
 
         File arffFile = new File("listings.arff");
         String arffData = "";
-        for(Job j: availableJobs){
-        arffData += j.arffData();
+        for (Job j : availableJobs) {
+            arffData += j.arffData();
         }
         Files.write(arffFile.toPath(), (Job.arffHeader() + arffData).getBytes());
 
         ML ml = new ML("listings.arff", true, true);
         ML.readModel("./job_data_model.bin");
-ml.testModel(
-    "Vous serez en charge de contacter des entreprises par téléphone pour leur présenter nos solutions de stockage. Vous établirez des propositions financières sur mesure, négocierez les tarifs et suivrez les commandes jusqu'à la livraison. Vous devez atteindre un objectif mensuel défini.",
-    "Bac plus 2",
-    "Casablanca",
+        ML.testModel(
+    "Conception et développement d'interfaces web modernes et responsives avec React.js et TypeScript. Intégration des maquettes Figma, optimisation des performances front-end, consommation d'API REST, écriture de tests unitaires et participation aux revues de code de l'équipe. Profil : Bac+5 en informatique, 3 ans d'expérience en développement front-end, maîtrise de Git et des méthodologies Agile.",
+    "Bac plus 5",
+    "Rabat",
     "CDI"
 );
-}
+    }
 }

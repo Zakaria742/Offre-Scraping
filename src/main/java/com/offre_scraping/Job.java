@@ -4,7 +4,6 @@ import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashSet;
-import java.util.List;
 import java.util.Set;
 
 import org.json.JSONObject;
@@ -26,6 +25,7 @@ public class Job {
 
     private final static Set<String> CANONICAL = new LinkedHashSet<>(Arrays.asList("autre"));
     private final static Set<String> EDUCATION_LEVEL = new LinkedHashSet<>(Arrays.asList("pas important"));
+    private final static Set<String> LOCALISATION = new LinkedHashSet<>();
     public Job(){
 
     }
@@ -34,12 +34,12 @@ public class Job {
             String Categorie) {
         this.OriginalLink = OriginalLink;
         this.Title = Title.replace("\"", "\\\"").trim();
-        this.Emplacement = Emplacement.toLowerCase();
+        this.Emplacement = canonilizeLocation(Emplacement);
         this.DatePublication = DatePublication;
         this.Description = normalizeText(Description);
         this.Exigences = Exigences;
         this.Publisher = Publisher;
-        this.NiveauEtude = NiveauEtude.toLowerCase();
+        this.NiveauEtude = canonilizeEducationLevel(NiveauEtude.toLowerCase());
         this.TypeContrat = TypeContrat.toLowerCase();
         this.id = current_id++;
         this.Categorie = canonicalize(Categorie);
@@ -47,7 +47,7 @@ public class Job {
     }
 
     public static String normalizeText(String text) {
-        return Normalizer.normalize(text, Normalizer.Form.NFD).replaceAll("\\p{M}", "").replaceAll("[,.()-?_{}]", "")
+        return Normalizer.normalize(text, Normalizer.Form.NFD).replaceAll("\\p{M}", "").replaceAll("[,.()-?_{}!]", "")
                 .replace("\"", "\\\"").trim().toLowerCase();
     }
 
@@ -57,6 +57,7 @@ public class Job {
         String[] categorie_split = raw.split("[,./;-]");
         String first = Normalizer.normalize(categorie_split[0].toLowerCase().trim(), Normalizer.Form.NFD)
                 .replaceAll("\\p{M}", "");
+                
         for (String categorie : categorie_split) {
             categorie = categorie.trim().toLowerCase();
             if (categorie.isEmpty()) {
@@ -83,7 +84,7 @@ public class Job {
         if(text == null || text.equals("null") || text.trim().isEmpty()){
             return "pas important";
         }
-        List<String> word_split = Arrays.asList(text.toLowerCase().trim().split(" ").toString());
+        ArrayList<String> word_split = new ArrayList<>(Arrays.asList(text.toLowerCase().trim().replace("+", " + ").split(" ")));
         ArrayList<String> level = new ArrayList<>();            
         for(String word: word_split){
             if(word.matches("\\d+")){
@@ -96,14 +97,31 @@ public class Job {
 
         }
 
-        if(level.get(0).equals("bac")){
-            String res = String.join("", level); 
-            EDUCATION_LEVEL.add(res);
-            return res;
+        if(!level.isEmpty()){
+            if(level.get(0).equals("bac")){
+                String res = String.join("", level);
+                if(!EDUCATION_LEVEL.contains(res)){
+                    EDUCATION_LEVEL.add(res);
+                }
+                return res;
+            }
         }
 
         return "pas important";
 
+    }
+
+    public static String canonilizeLocation(String text){
+        if(text == null || text.equals("null") || text.trim().isEmpty()){
+            return "pas important";
+        }
+
+        String localisation = normalizeText(text.toLowerCase().trim().split("/-,")[0]);
+        System.out.println(localisation);
+        if(!LOCALISATION.contains(localisation)){
+            LOCALISATION.add(localisation);
+        }
+        return localisation;
     }
 
     @Override
