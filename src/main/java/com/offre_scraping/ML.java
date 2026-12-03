@@ -76,10 +76,6 @@ public class ML {
         Instance testData = new DenseInstance(data.numAttributes());
         testData.setDataset(data);
         testData.setValue(data.attribute("Description"), j.getDescription());
-        testData.setValue(data.attribute("Niveau_education"), j.getNiveauEtude());
-        testData.setValue(data.attribute("Emplacement"), j.getEmplacement());
-        testData.setValue(data.attribute("Type_contrat"), j.getTypeContrat());
-        testData.setMissing(data.attribute("Categorie"));
 
         try {
             double predictor = model.classifyInstance(testData);
@@ -91,14 +87,11 @@ public class ML {
 
     }
 
-    public static void testModel(String desc, String niv_etu, String localisation, String contrat) {
+    public static void testModel(String desc) {
 
         Instance testData = new DenseInstance(data.numAttributes());
         testData.setDataset(data);
         testData.setValue(data.attribute("Description"), Job.normalizeText(desc));
-        testData.setValue(data.attribute("Niveau_education"), niv_etu.toLowerCase().trim());
-        testData.setValue(data.attribute("Emplacement"), localisation.toLowerCase().trim());
-        testData.setValue(data.attribute("Type_contrat"), contrat.toLowerCase().trim());
         testData.setMissing(data.attribute("Categorie"));
 
         try {

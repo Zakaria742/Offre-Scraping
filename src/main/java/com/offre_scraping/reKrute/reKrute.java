@@ -20,14 +20,14 @@ import org.jsoup.nodes.Element;
 import org.jsoup.select.Elements;
 
 import com.offre_scraping.Job;
-
+import com.offre_scraping.Site;
 /**
  * Offres au Maroc : https://www.rekrute.com/offres-emploi-maroc.html.
  * En cas d'erreur PKIX sous Windows, utiliser le magasin de certificats Windows
  * avec les options VM : -Djavax.net.ssl.trustStoreType=Windows-ROOT
  * -Djavax.net.ssl.trustStore=NONE (la verification TLS reste active).
  */
-public class reKrute {
+public class reKrute extends Site{
     private static final String SITE = "https://www.rekrute.com/offres-emploi-maroc.html";
     private final ArrayList<Job> emploiDispo = new ArrayList<>();
     private final Map<String, String> cookies = new HashMap<>();
@@ -85,8 +85,7 @@ public class reKrute {
                     if (job != null) {
                         emploiDispo.add(job);
                         if (watch) {
-                            System.out.printf("ReKrute - page %d - offre %d : %s - categorie : %s%n",
-                                    page, emploiDispo.size(), job.getTitle(), job.getCategorie());
+                            printJob(job, "");
                         }
                     }
                 } catch (InterruptedException e) {
@@ -166,24 +165,19 @@ public class reKrute {
         if (category.isEmpty()) {
             category = info(document, "Fonction");
         }
-        String description = String.join(" ", section(document, "Poste"));
+        String description = String.join(" ", section(document, "Poste")) + String.join(" ", section(document, "Profil recherché"));
         if (description.isEmpty()) {
             description = Jsoup.parse(metadata.optString("description", "")).text();
         }
-        if (description.isEmpty()) {
+        if (description.isEmpty() || Job.hasArabicLetters(description)) {
             return null;
-        }
-        ArrayList<String> requirements = section(document, "Profil recherché");
-        String experience = info(document, "Expérience");
-        if (!experience.isEmpty()) {
-            requirements.add("Expérience : " + experience);
         }
         String url = siteUrl(document.location());
         if (url.isEmpty()) {
             url = siteUrl(document.select("meta[property=og:url]").attr("content"));
         }
         // Job echappe deja titre/description ; arffData() exporte les autres champs bruts.
-        return new Job(url, title, city, publication, requirements, description,
+        return new Job(url, title, city, publication, description,
                 publisher, education, contract, category);
     }
 

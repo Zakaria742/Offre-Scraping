@@ -227,7 +227,6 @@ public class JobRepository {
         job.setTitle(resultSet.getString("title"));
         job.setEmplacement(resultSet.getString("emplacement"));
         job.setDatePublication(resultSet.getString("date_publication"));
-        job.setExigences(parseExigences(resultSet.getString("exigences")));
         job.setNiveauEtude(resultSet.getString("niveau_etude"));
         job.setDescription(resultSet.getString("description"));
         job.setPublisher(resultSet.getString("publisher"));
@@ -237,19 +236,6 @@ public class JobRepository {
         return job;
     }
 
-    private static ArrayList<String> parseExigences(String raw) {
-        if (raw == null || raw.isBlank()) {
-            return new ArrayList<>();
-        }
-        ArrayList<String> exigences = new ArrayList<>();
-        for (String line : raw.split("\\R")) {
-            String trimmed = line.trim();
-            if (!trimmed.isEmpty()) {
-                exigences.add(trimmed);
-            }
-        }
-        return exigences;
-    }
 
     private static void requireAllowedColumn(String column) {
         if (!ALLOWED_COLUMNS.contains(column)) {

@@ -8,7 +8,6 @@ import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.time.Instant;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Properties;
 
@@ -19,7 +18,8 @@ import com.offre_scraping.Job;
 
 /**
  * Minimal SQLite persistence: creates the schema and stores jobs.
- * The database file is resolved from {@code config.properties} ({@code db.path}),
+ * The database file is resolved from {@code config.properties}
+ * ({@code db.path}),
  * falling back to {@code jobs.db} in the working directory.
  */
 public final class Database {
@@ -39,7 +39,6 @@ public final class Database {
               title TEXT,
               emplacement TEXT,
               date_publication TEXT,
-              exigences TEXT,
               niveau_etude TEXT,
               description TEXT,
               publisher TEXT,
@@ -55,9 +54,9 @@ public final class Database {
 
     private static final String INSERT_SQL = """
             INSERT OR IGNORE INTO jobs
-              (original_link, title, emplacement, date_publication, exigences, niveau_etude,
+              (original_link, title, emplacement, date_publication, niveau_etude,
                description, publisher, type_contrat, categorie, scraped_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """;
 
     private Database() {
@@ -91,7 +90,7 @@ public final class Database {
     /** Creates the table and indexes if they do not exist. */
     public static void init() throws SQLException {
         try (Connection connection = getConnection();
-                Statement statement = connection.createStatement()) {
+            Statement statement = connection.createStatement()) {
             statement.execute(CREATE_TABLE);
             statement.execute("CREATE INDEX IF NOT EXISTS idx_jobs_categorie ON jobs(categorie)");
             statement.execute("CREATE INDEX IF NOT EXISTS idx_jobs_type_contrat ON jobs(type_contrat)");
@@ -113,13 +112,12 @@ public final class Database {
                 statement.setString(2, job.getTitle());
                 statement.setString(3, job.getEmplacement());
                 statement.setString(4, job.getDatePublication());
-                statement.setString(5, joinExigences(job.getExigences()));
-                statement.setString(6, job.getNiveauEtude());
-                statement.setString(7, job.getDescription());
-                statement.setString(8, job.getPublisher());
-                statement.setString(9, job.getTypeContrat());
-                statement.setString(10, job.getCategorie());
-                statement.setString(11, Instant.now().toString());
+                statement.setString(5, job.getNiveauEtude());
+                statement.setString(6, job.getDescription());
+                statement.setString(7, job.getPublisher());
+                statement.setString(8, job.getTypeContrat());
+                statement.setString(9, job.getCategorie());
+                statement.setString(10, Instant.now().toString());
                 if (statement.executeUpdate() > 0) {
                     inserted++;
                 }
@@ -128,7 +126,4 @@ public final class Database {
         return inserted;
     }
 
-    private static String joinExigences(ArrayList<String> exigences) {
-        return exigences == null ? null : String.join("\n", exigences);
-    }
 }

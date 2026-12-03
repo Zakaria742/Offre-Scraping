@@ -9,11 +9,12 @@ import org.jsoup.nodes.Element;
 import org.jsoup.select.Elements;
 
 import com.offre_scraping.Job;
+import com.offre_scraping.Site;
 
-public class mAnnonces {
+public class mAnnonces extends Site{
     String site = "https://www.marocannonces.com/";
     String originalLink = "https://www.marocannonces.com/categorie/309/Emploi/Offres-emploi/";
-    int totalPages = 100; // 100
+    int totalPages = 100;
     private final static ArrayList<Job> jobs = new ArrayList<>();
 
     public mAnnonces(boolean watch) {
@@ -40,6 +41,10 @@ public class mAnnonces {
                         Document annoncement = Jsoup.connect(site + link).timeout(10000).get();
                         links.add(link);
 
+                        String Description = annoncement.select(".desccatemploi > .block").text();
+                        if(Job.hasArabicLetters(Description)){
+                            continue;
+                        }
                         Element ExigencesElement = annoncement.selectFirst("ul[id='extraQuestionName']");
                         if(ExigencesElement == null){
                             continue;
@@ -50,14 +55,17 @@ public class mAnnonces {
                         String Contrat = "";
                         String NiveauEtude = "";
                         String Ville = "";
+                        String Publisher = "";
+
                         for (Element child : Exigences) {
                             String[] tmp = child.text().split(":");
                             
-                            switch (tmp[0].trim()) {
-                                case "Domaine" -> Categorie = tmp[1].trim();
-                                case "Contrat" -> Contrat = tmp[1].trim();
-                                case "Niveau d'études" -> NiveauEtude = tmp[1].trim();
-                                case "Ville" -> Ville = tmp[1].trim();
+                            switch (tmp[0].trim().toLowerCase()) {
+                                case "fonction" -> Categorie = tmp[1];
+                                case "contrat" -> Contrat = tmp[1];
+                                case "niveau d'études" -> NiveauEtude = tmp[1];
+                                case "ville" -> Ville = tmp[1];
+                                case "entreprise" -> Publisher = tmp[1];
                             }
                         }
                         Element TitreElement = annoncement.selectFirst("h1");
@@ -65,22 +73,10 @@ public class mAnnonces {
                             continue;
                         }
                         String Titre = TitreElement.text();
-                        String Description = annoncement.select(".desccatemploi > .block").text();
-
+                        Job newJob = new Job(site + link, Titre, Ville, "", Description, Publisher, NiveauEtude, Contrat, Categorie);
                         if (watch) {
-
-                            System.out
-                                    .println("\u001b[2J\u001b[H-----------------------------------------------------");
-                            System.out.println(" \u001b[2mLink : " + (site + link) + "\u001b[0m");
-                            System.out.println("Titre :" + Titre);
-                            System.out.println("Categorie : " + Categorie);
-                            System.out.println("Contrat : " + Contrat);
-                            System.out.println("Niveau d'education : " + NiveauEtude);
-                            System.out.println("Ville : " + Ville);
-                            System.out.println("Description : " + Description);
+                            printJob(newJob, site);
                         }
-                        Job newJob = new Job(site + link, Titre, Ville, "", null, Description, "", NiveauEtude, Contrat,
-                                Categorie);
                         jobs.add(newJob);
                     } catch (IOException e) {
                         System.err.println(e.getMessage());
