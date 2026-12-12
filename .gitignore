@@ -2,4 +2,6 @@
 *.csv
 *.arff
 *.txt
+!src/main/resources/skills.txt
+!target/classes/skills.txt
 *.db

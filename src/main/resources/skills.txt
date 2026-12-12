@@ -1,0 +1,256 @@
+# Skill gazetteer used by CV analysis and live job matching.
+# Format: Canonical name|alias|alias...
+# Matching is accent-insensitive, case-insensitive and uses word boundaries.
+
+# Languages
+Java|java|core java|java se
+Python|python
+JavaScript|javascript|java script
+TypeScript|typescript|type script
+PHP|php
+Ruby|ruby
+Kotlin|kotlin
+Swift|swift
+Scala|scala
+Rust|rust
+Golang|golang|go language
+C++|cpp|c plus plus
+C#|csharp|c sharp
+SQL|sql
+PL/SQL|pl sql|plsql
+Bash|bash|shell scripting|shell script
+MATLAB|matlab
+VBA|vba
+
+# Frameworks and libraries
+Spring Boot|spring boot|springboot
+Spring MVC|spring mvc
+Spring Security|spring security
+Hibernate|hibernate
+JPA|jpa|java persistence api
+Jakarta EE|jakarta ee|java ee|j2ee
+JavaFX|javafx|java fx
+.NET|dotnet|dot net
+ASP.NET|aspnet|asp net
+Node.js|node js|nodejs
+Express.js|express js|expressjs
+React|react|reactjs|react js
+React Native|react native|reactnative
+Angular|angular|angularjs
+Vue.js|vue js|vuejs
+Next.js|next js|nextjs
+Django|django
+Flask|flask
+FastAPI|fastapi|fast api
+Laravel|laravel
+Symfony|symfony
+Ruby on Rails|ruby on rails|rails
+Bootstrap|bootstrap
+Tailwind CSS|tailwind css|tailwind
+jQuery|jquery|j query
+Hadoop|hadoop
+Spark|apache spark|spark
+Airflow|airflow|apache airflow
+Kafka|kafka|apache kafka
+RabbitMQ|rabbitmq|rabbit mq
+Elasticsearch|elasticsearch|elastic search
+
+# Web and APIs
+HTML|html|html5
+CSS|css|css3
+REST API|rest api|restful api|restful|api rest
+GraphQL|graphql|graph ql
+SOAP|soap
+WebSocket|websocket|web socket
+JWT|jwt|json web token
+OAuth|oauth|oauth2
+JSON|json
+XML|xml
+AJAX|ajax
+Microservices|microservices|micro services
+UML|uml
+
+# Databases
+MySQL|mysql
+PostgreSQL|postgresql|postgres
+Oracle Database|oracle database|oracle db
+SQL Server|sql server|mssql|microsoft sql server
+SQLite|sqlite
+MariaDB|mariadb
+MongoDB|mongodb|mongo db
+Redis|redis
+Cassandra|cassandra
+Data Warehouse|data warehouse|entrepot de donnees
+
+# DevOps and cloud
+Docker|docker
+Kubernetes|kubernetes|k8s
+Jenkins|jenkins
+Git|git|github|gitlab|bitbucket
+GitHub Actions|github actions
+GitLab CI|gitlab ci
+CI/CD|ci cd|continuous integration|continuous delivery
+Linux|linux|unix
+Windows Server|windows server
+AWS|aws|amazon web services
+Azure|azure|microsoft azure
+Google Cloud|google cloud|gcp
+Terraform|terraform
+Ansible|ansible
+Maven|maven
+Gradle|gradle
+Nginx|nginx
+Apache HTTP Server|apache http server|httpd
+Prometheus|prometheus
+Grafana|grafana
+VMware|vmware
+VirtualBox|virtualbox
+DevOps|devops|dev ops
+Cloud|cloud computing|cloud
+Cybersecurity|cybersecurity|cybersecurite|cybersécurité
+
+# Testing
+JUnit|junit
+Mockito|mockito
+Selenium|selenium
+Cypress|cypress
+Postman|postman
+Jest|jest
+TestNG|testng
+Software Testing|software testing|test logiciel|tests logiciels|testing
+
+# Data and machine learning
+Machine Learning|machine learning|ml
+Deep Learning|deep learning
+NLP|nlp|natural language processing
+Data Science|data science
+Data Analysis|data analysis|analyse de donnees|analyse des donnees
+Pandas|pandas
+NumPy|numpy
+Scikit-learn|scikit learn|sklearn
+TensorFlow|tensorflow
+PyTorch|pytorch|torch
+Power BI|power bi|powerbi
+Tableau|tableau
+ETL|etl
+Big Data|big data|bigdata
+Business Intelligence|business intelligence
+Talend|talend
+SSIS|ssis
+Excel VBA|excel vba|vba excel
+
+# Mobile and desktop
+Android|android
+iOS|ios
+Flutter|flutter
+Xamarin|xamarin
+Arduino|arduino
+Raspberry Pi|raspberry pi|raspberrypi
+
+# Engineering / industry
+AutoCAD|autocad|auto cad
+SolidWorks|solidworks|solid works
+CATIA|catia
+Revit|revit
+PLC|plc|automate programmable
+SCADA|scada
+FPGA|fpga
+VHDL|vhdl
+Verilog|verilog
+Simulink|simulink
+LabVIEW|labview
+Embedded Systems|embedded systems|systemes embarques|systèmes embarqués
+Electrical Engineering|electrical engineering|electricite|électricité|electrical
+Mechanical Engineering|mechanical engineering|mecanique|mécanique|mechanical
+Electromechanical|electromechanical|electromecanique|électromécanique
+Civil Engineering|civil engineering|genie civil|génie civil
+BTP|btp|construction
+QHSE|qhse|hse
+HACCP|haccp
+Lean|lean manufacturing|lean
+Six Sigma|six sigma|sixsigma
+ISO 9001|iso 9001
+Maintenance|maintenance
+Networks|networking|reseaux|réseaux
+TCP/IP|tcp ip
+Cisco|cisco
+CCNA|ccna
+Telecommunications|telecommunications|telecom
+
+# Design / product
+Figma|figma
+Adobe XD|adobe xd
+Photoshop|photoshop|adobe photoshop
+Illustrator|illustrator|adobe illustrator
+Graphic Design|graphic design|design graphique
+UI/UX|ui ux|ux ui|user experience|user interface
+
+# Business / management
+Gestion de projet|gestion de projet|project management
+Agile|agile|agilite
+Scrum|scrum
+Kanban|kanban
+Jira|jira
+Confluence|confluence
+Leadership|leadership
+Communication|communication
+Négociation|negociation|négociation|negotiation
+Commerce|commerce
+Vente|vente|sales
+Relation client|relation client|relation clients|customer relationship
+Service client|service client|service clients|customer service
+Support technique|support technique|technical support
+Marketing digital|marketing digital|digital marketing
+SEO|seo|referencement naturel
+SEA|sea|google ads|adwords
+Google Analytics|google analytics
+Facebook Ads|facebook ads|meta ads
+Content Marketing|content marketing|marketing de contenu
+Community Management|community management|community manager
+Copywriting|copywriting
+WordPress|wordpress
+Shopify|shopify
+PrestaShop|prestashop
+WooCommerce|woocommerce
+Magento|magento
+Drupal|drupal
+Joomla|joomla
+CRM|crm
+ERP|erp
+SAP|sap|sap erp
+Comptabilité|comptabilite|comptabilité|accounting
+Finance|finance
+Audit|audit
+Fiscalité|fiscalite|fiscalité|tax
+Paie|paie|payroll
+Recouvrement|recouvrement|debt collection
+Achats|achats|procurement|purchasing
+Approvisionnement|approvisionnement|sourcing
+Logistique|logistique|logistics
+Supply Chain|supply chain|supplychain
+Gestion des stocks|gestion des stocks|stock management|inventory
+Transport|transport
+Douane|douane|customs
+Import/Export|import export|import/export
+Ressources humaines|ressources humaines|human resources|rh
+Recrutement|recrutement|recruitment
+Droit|droit|law
+Juridique|juridique|legal
+Immobilier|immobilier|real estate
+Tourisme|tourisme|tourism
+Hôtellerie|hotellerie|hôtellerie|hospitality
+Restauration|restauration|restaurant
+Cuisine|cuisine|cuisinier|chef de cuisine
+Qualité|qualite|qualité|quality
+Sécurité|securite|sécurité|safety
+
+# Office / languages
+Microsoft Excel|microsoft excel|ms excel|excel
+Microsoft Word|microsoft word|ms word
+PowerPoint|powerpoint|power point|microsoft powerpoint
+Microsoft Office|microsoft office|ms office
+Anglais|anglais|english
+Français|francais|français|french
+Arabe|arabe|arabic
+Espagnol|espagnol|spanish
+Allemand|allemand|german
