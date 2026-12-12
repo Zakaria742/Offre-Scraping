@@ -3,6 +3,7 @@ package com.example.mAnnonces;
 import java.net.MalformedURLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.BooleanSupplier;
 
 import org.w3c.dom.Node;
 import org.jsoup.Jsoup;
@@ -15,18 +16,30 @@ public class mAnnonces {
     String site = "https://www.marocannonces.com/";
     String originalLink = "https://www.marocannonces.com/categorie/309/Emploi/Offres-emploi/";
     int totalPages = 100;
-    private static ArrayList<Job> jobs = new ArrayList<>();
+    private final ArrayList<Job> jobs = new ArrayList<>();
+    private final BooleanSupplier cancelled;
 
     public mAnnonces(boolean watch) {
+        this(watch, () -> false);
+    }
+
+    public mAnnonces(boolean watch, BooleanSupplier cancelled) {
+        this.cancelled = cancelled != null ? cancelled : () -> false;
         try {
             int currentPage = 1;
             int totalJobs = 0;
             ArrayList<String> links = new ArrayList<>();
             while (currentPage < totalPages) {
+                if (cancelled.getAsBoolean()) {
+                    return;
+                }
                 Document annoncementsSite = Jsoup.connect(originalLink + currentPage++ + ".html").get();
                 Elements jobLinks = annoncementsSite.select("ul[class='cars-list'] > li > a");
 
                 for (Element job : jobLinks) {
+                    if (cancelled.getAsBoolean()) {
+                        return;
+                    }
                     String link = job.attr("href");
                     if (links.contains(link)) {
                         continue;

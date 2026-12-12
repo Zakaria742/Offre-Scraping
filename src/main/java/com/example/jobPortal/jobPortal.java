@@ -4,6 +4,7 @@ import com.example.Job;
 import java.io.IOException;
 import java.net.SocketTimeoutException;
 import java.util.ArrayList;
+import java.util.function.BooleanSupplier;
 
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
@@ -13,10 +14,16 @@ import org.jsoup.select.Elements;
 //Class pour la website maroccain : https://www.jobportal.ma/
 
 public class jobPortal {
-    static ArrayList<Job> emploiDispo = new ArrayList<>();
+    private final ArrayList<Job> emploiDispo = new ArrayList<>();
+    private final BooleanSupplier cancelled;
     static String siteLink = "https://www.jobportal.ma/offres-emploi/";
 
     public jobPortal(boolean watch) {
+        this(watch, () -> false);
+    }
+
+    public jobPortal(boolean watch, BooleanSupplier cancelled) {
+        this.cancelled = cancelled != null ? cancelled : () -> false;
 
         try {
             Document portail = Jsoup.connect(siteLink).get();
@@ -24,6 +31,9 @@ public class jobPortal {
             Elements emplois = portail.select("div[class='careerfy-joblisting-text']");
             int totalJobs = 0;
             while (emplois.size() > 0) {
+                if (cancelled.getAsBoolean()) {
+                    return;
+                }
                 try {
                     portail = Jsoup.connect(siteLink + "?pg=" + currentPage++).get();
 
@@ -31,12 +41,18 @@ public class jobPortal {
                     System.out.println(
                             "Couldn't fetch the next page, your internet connection is bad, non-existant or some other reason\nReturning...");
                 }
+                if (cancelled.getAsBoolean()) {
+                    return;
+                }
                 emplois = portail.select("div[class='careerfy-joblisting-text']");
                 int i = 0;
                 int currentAnimIndex = 0;
                 char[] animArray = { '/', '-', '\\', '|' };
                 ArrayList<String> listLinks = new ArrayList<>();
                 for (Element emploi : emplois) {
+                    if (cancelled.getAsBoolean()) {
+                        return;
+                    }
                     listLinks.add(emploi.select("div[class='careerfy-list-option'] > * > a").attr("href"));
                     if (listLinks.get(i).strip().isEmpty()) {
                         continue;

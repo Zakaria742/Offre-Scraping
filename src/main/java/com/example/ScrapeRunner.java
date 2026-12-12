@@ -3,6 +3,7 @@ package com.example;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.BooleanSupplier;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -40,6 +41,18 @@ public final class ScrapeRunner {
      * @return the number of newly inserted rows.
      */
     public static int runAll() throws SQLException {
+        return runAll(() -> false);
+    }
+
+    /**
+     * Runs the scraping pipeline and stops cooperatively when {@code cancelled}
+     * becomes true. Jobs collected before cancellation are still persisted.
+     *
+     * @param cancelled predicate polled between pages and job listings.
+     * @return the number of newly inserted rows.
+     */
+    public static int runAll(BooleanSupplier cancelled) throws SQLException {
+        BooleanSupplier stop = cancelled != null ? cancelled : () -> false;
         if (!RUNNING.compareAndSet(false, true)) {
             throw new IllegalStateException("Un scraping est déjà en cours.");
         }
@@ -47,14 +60,19 @@ public final class ScrapeRunner {
             LOG.info("Scraping started");
             Database.init();
 
-            mAnnonces an = new mAnnonces(true);
-            jobPortal jp = new jobPortal(true);
+            ArrayList<Job> availableJobs = new ArrayList<>();
 
-            ArrayList<Job> availableJobs = jp.jobs();
+            mAnnonces an = new mAnnonces(true, stop);
             availableJobs.addAll(an.jobs());
 
+            if (!stop.getAsBoolean()) {
+                jobPortal jp = new jobPortal(true, stop);
+                availableJobs.addAll(jp.jobs());
+            }
+
             int inserted = new JobRepository().saveAll(availableJobs);
-            LOG.info("Scraping finished: {} scraped, {} newly inserted", availableJobs.size(), inserted);
+            LOG.info("Scraping {}: {} scraped, {} newly inserted",
+                    stop.getAsBoolean() ? "cancelled" : "finished", availableJobs.size(), inserted);
             return inserted;
         } finally {
             RUNNING.set(false);

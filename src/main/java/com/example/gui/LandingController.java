@@ -1,7 +1,13 @@
 package com.example.gui;
 
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
+
 import com.example.ScrapeRunner;
 
+import javafx.animation.PauseTransition;
+import javafx.application.Platform;
 import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -10,12 +16,21 @@ import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressIndicator;
+import javafx.util.Duration;
 
 public class LandingController {
 
     @FXML private Button rescrapeButton;
+    @FXML private Button stopButton;
     @FXML private ProgressIndicator scrapeProgress;
     @FXML private Label scrapeStatus;
+
+    private final AtomicBoolean cancelRequested = new AtomicBoolean(false);
+    private final AtomicBoolean runFinished = new AtomicBoolean(false);
+    private final AtomicInteger lastInserted = new AtomicInteger(0);
+    private final AtomicReference<Throwable> lastFailure = new AtomicReference<>();
+    private volatile Thread scrapeThread;
+    private Task<Integer> scrapeTask;
 
     @FXML
     private void onSearch() {
@@ -29,7 +44,7 @@ public class LandingController {
 
     @FXML
     private void onRescrape() {
-        if (ScrapeRunner.isRunning()) {
+        if (ScrapeRunner.isRunning() || scrapeTask != null) {
             scrapeStatus.setText("Un scraping est déjà en cours.");
             return;
         }
@@ -52,8 +67,27 @@ public class LandingController {
         startScrape();
     }
 
+    @FXML
+    private void onStop() {
+        if (scrapeTask == null || runFinished.get() || cancelRequested.get()) {
+            return;
+        }
+        cancelRequested.set(true);
+        stopButton.setDisable(true);
+        scrapeStatus.setText("Arrêt en cours, dès que possible...");
+        scrapeTask.cancel();
+    }
+
     private void startScrape() {
+        cancelRequested.set(false);
+        runFinished.set(false);
+        lastInserted.set(0);
+        lastFailure.set(null);
+
         rescrapeButton.setDisable(true);
+        stopButton.setVisible(true);
+        stopButton.setManaged(true);
+        stopButton.setDisable(false);
         scrapeProgress.setVisible(true);
         scrapeProgress.setManaged(true);
         scrapeStatus.setText("Scraping en cours, veuillez patienter...");
@@ -61,35 +95,76 @@ public class LandingController {
         Task<Integer> task = new Task<>() {
             @Override
             protected Integer call() throws Exception {
-                return ScrapeRunner.runAll();
+                try {
+                    int inserted = ScrapeRunner.runAll(
+                            () -> cancelRequested.get() || isCancelled());
+                    lastInserted.set(inserted);
+                    return inserted;
+                } catch (Throwable t) {
+                    lastFailure.set(t);
+                    if (t instanceof Exception e) {
+                        throw e;
+                    }
+                    throw new RuntimeException(t);
+                } finally {
+                    Platform.runLater(LandingController.this::finalizeRun);
+                }
             }
         };
 
-        task.setOnSucceeded(event -> {
-            finishScrape();
-            int inserted = task.getValue();
-            scrapeStatus.setText(inserted == 0
-                    ? "Aucune nouvelle offre : les données sont déjà à jour."
-                    : inserted + " nouvelle(s) offre(s) ajoutée(s).");
-            showResult(inserted);
-        });
+        task.setOnCancelled(event -> waitForWorkerToStop());
 
-        task.setOnFailed(event -> {
-            finishScrape();
-            scrapeStatus.setText("Le scraping a échoué.");
-            SceneManager.showError("Le scraping a échoué. Vérifiez votre connexion puis réessayez.",
-                    task.getException());
-        });
-
+        scrapeTask = task;
         Thread thread = new Thread(task, "scrape-task");
+        scrapeThread = thread;
         thread.setDaemon(true);
         thread.start();
     }
 
-    private void finishScrape() {
+    private void waitForWorkerToStop() {
+        if (runFinished.get()) {
+            return;
+        }
+        Thread thread = scrapeThread;
+        if (thread == null || !thread.isAlive()) {
+            finalizeRun();
+            return;
+        }
+        scrapeStatus.setText("Arrêt en cours, dès que possible...");
+        PauseTransition pause = new PauseTransition(Duration.millis(200));
+        pause.setOnFinished(event -> waitForWorkerToStop());
+        pause.play();
+    }
+
+    private void finalizeRun() {
+        if (!runFinished.compareAndSet(false, true)) {
+            return;
+        }
+        scrapeTask = null;
+        scrapeThread = null;
         rescrapeButton.setDisable(false);
         scrapeProgress.setVisible(false);
         scrapeProgress.setManaged(false);
+        stopButton.setVisible(false);
+        stopButton.setManaged(false);
+        stopButton.setDisable(false);
+
+        int inserted = lastInserted.get();
+        if (cancelRequested.get()) {
+            scrapeStatus.setText(inserted == 0
+                    ? "Scraping interrompu avant l'ajout de nouvelles offres."
+                    : "Scraping interrompu — " + inserted + " nouvelle(s) offre(s) ajoutée(s).");
+            showCancelled(inserted);
+        } else if (lastFailure.get() != null) {
+            scrapeStatus.setText("Le scraping a échoué.");
+            SceneManager.showError("Le scraping a échoué. Vérifiez votre connexion puis réessayez.",
+                    lastFailure.get());
+        } else {
+            scrapeStatus.setText(inserted == 0
+                    ? "Aucune nouvelle offre : les données sont déjà à jour."
+                    : inserted + " nouvelle(s) offre(s) ajoutée(s).");
+            showResult(inserted);
+        }
     }
 
     private void showResult(int inserted) {
@@ -101,6 +176,17 @@ public class LandingController {
                 : inserted + " nouvelle(s) offre(s) ajoutée(s).");
         initOwner(done);
         done.showAndWait();
+    }
+
+    private void showCancelled(int inserted) {
+        Alert stopped = new Alert(Alert.AlertType.INFORMATION);
+        stopped.setTitle("Scraping interrompu");
+        stopped.setHeaderText(null);
+        stopped.setContentText(inserted == 0
+                ? "Le scraping a été interrompu avant l'ajout de nouvelles offres."
+                : "Le scraping a été interrompu après l'ajout de " + inserted + " nouvelle(s) offre(s).");
+        initOwner(stopped);
+        stopped.showAndWait();
     }
 
     private void initOwner(Alert alert) {

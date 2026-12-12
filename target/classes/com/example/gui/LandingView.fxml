@@ -41,6 +41,8 @@
                                         onAction="#onRescrape" styleClass="button-secondary"/>
                                 <ProgressIndicator fx:id="scrapeProgress" prefWidth="18" prefHeight="18"
                                                    visible="false" managed="false"/>
+                                <Button fx:id="stopButton" text="Arrêter" onAction="#onStop"
+                                        styleClass="button-secondary" visible="false" managed="false"/>
                             </children>
                         </HBox>
 
