@@ -2,6 +2,7 @@
 
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
@@ -23,14 +24,29 @@
                     </children>
                 </VBox>
 
-                <HBox alignment="CENTER" styleClass="gap-md">
+                <VBox styleClass="gap-md" alignment="CENTER">
                     <children>
-                        <Button text="Rechercher une offre" onAction="#onSearch"
-                                styleClass="button-primary, button-lg"/>
-                        <Button text="Voir les statistiques" onAction="#onCharts"
-                                styleClass="button-secondary, button-lg"/>
+                        <HBox alignment="CENTER" styleClass="gap-md">
+                            <children>
+                                <Button text="Rechercher une offre" onAction="#onSearch"
+                                        styleClass="button-primary, button-lg"/>
+                                <Button text="Voir les statistiques" onAction="#onCharts"
+                                        styleClass="button-secondary, button-lg"/>
+                            </children>
+                        </HBox>
+
+                        <HBox alignment="CENTER" styleClass="gap-sm">
+                            <children>
+                                <Button fx:id="rescrapeButton" text="Actualiser les données"
+                                        onAction="#onRescrape" styleClass="button-secondary"/>
+                                <ProgressIndicator fx:id="scrapeProgress" prefWidth="18" prefHeight="18"
+                                                   visible="false" managed="false"/>
+                            </children>
+                        </HBox>
+
+                        <Label fx:id="scrapeStatus" styleClass="app-muted"/>
                     </children>
-                </HBox>
+                </VBox>
             </children>
         </VBox>
     </children>
