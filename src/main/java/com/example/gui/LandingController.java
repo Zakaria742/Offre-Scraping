@@ -43,6 +43,11 @@ public class LandingController {
     }
 
     @FXML
+    private void onCvMatch() {
+        SceneManager.showCvMatch();
+    }
+
+    @FXML
     private void onRescrape() {
         if (ScrapeRunner.isRunning() || scrapeTask != null) {
             scrapeStatus.setText("Un scraping est déjà en cours.");

@@ -13,7 +13,7 @@ import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
-/** Owns the single window and swaps the three FXML views. */
+/** Owns the single window and swaps the application views. */
 public final class SceneManager {
 
     private static final Logger LOG = LoggerFactory.getLogger(SceneManager.class);
@@ -26,6 +26,7 @@ public final class SceneManager {
     private static final String LANDING_VIEW = "/com/example/gui/LandingView.fxml";
     private static final String SEARCH_VIEW = "/com/example/gui/SearchView.fxml";
     private static final String CHARTS_VIEW = "/com/example/gui/ChartsView.fxml";
+    private static final String CV_MATCH_VIEW = "/com/example/gui/CvMatchView.fxml";
 
     private static Stage stage;
 
@@ -51,6 +52,10 @@ public final class SceneManager {
 
     public static void showCharts() {
         show(CHARTS_VIEW);
+    }
+
+    public static void showCvMatch() {
+        show(CV_MATCH_VIEW);
     }
 
     public static void showError(String message, Throwable error) {

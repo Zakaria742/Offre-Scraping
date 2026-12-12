@@ -19,7 +19,9 @@
                         <Label text="Offre-Scraping" styleClass="landing-title"/>
                         <Label text="Collecte et classification des offres d'emploi au Maroc"
                                styleClass="app-subtitle" wrapText="true" textAlignment="CENTER"/>
-                        <Label text="Explorez les offres déjà collectées, filtrez-les et visualisez les statistiques."
+                        <Label text="Explorez les offres déjà collectées, filtrez-les, visualisez les statistiques"
+                               styleClass="app-muted" wrapText="true" textAlignment="CENTER"/>
+                        <Label text="ou comparez votre CV aux offres disponibles."
                                styleClass="app-muted" wrapText="true" textAlignment="CENTER"/>
                     </children>
                 </VBox>
@@ -31,6 +33,8 @@
                                 <Button text="Rechercher une offre" onAction="#onSearch"
                                         styleClass="button-primary, button-lg"/>
                                 <Button text="Voir les statistiques" onAction="#onCharts"
+                                        styleClass="button-secondary, button-lg"/>
+                                <Button text="Matcher mon CV" onAction="#onCvMatch"
                                         styleClass="button-secondary, button-lg"/>
                             </children>
                         </HBox>
