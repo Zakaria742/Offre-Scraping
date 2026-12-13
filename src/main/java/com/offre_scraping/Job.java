@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashSet;
 import java.util.Set;
+import com.offre_scraping.category_cleaner;
 
 public class Job {
     private String OriginalLink;
@@ -21,7 +22,7 @@ public class Job {
 
     private final static Set<String> CATEGORIES = new LinkedHashSet<>(Arrays.asList("autre"));
     private final static Set<String> EDUCATION_LEVEL = new LinkedHashSet<>(Arrays.asList("autre"));
-    private final static Set<String> CONTRACT_TYPE = new LinkedHashSet<>(Arrays.asList("autre, cdi, cdd, interim"));
+    private final static Set<String> CONTRACT_TYPE = new LinkedHashSet<>(Arrays.asList("autre","cdi","cdd","interim","anapec"));
     private final static Set<String> LOCALISATION = new LinkedHashSet<>();
     public Job(){
 
@@ -57,11 +58,9 @@ public class Job {
             if (categorie.isEmpty()) {
                 continue;
             }
-
-            String norm = Normalizer.normalize(categorie, Normalizer.Form.NFD)
-                    .replaceAll("\\p{M}", "");
-
-            if (CATEGORIES.contains(norm)) {
+            
+            String norm = normalizeText(categorie);
+            if (category_cleaner.CATEGORIES.contains(norm)) {
                 return norm;
             }
             for (String c : CATEGORIES) {
@@ -109,17 +108,20 @@ public class Job {
             return "autre";
         }
 
-        String localisation = normalizeText(text.toLowerCase().trim().split("/-,")[0]);
-        System.out.println(localisation);
-        if(!LOCALISATION.contains(localisation) || !localisation.equalsIgnoreCase("pas important")){
-            LOCALISATION.add(localisation);
+        String[] localisation = text.toLowerCase().trim().split("\\p{P}");
+        for(String loc: localisation){
+            loc = normalizeText(loc);
+            String location = city_cleaner.clean_city(loc);
+            if(!location.equalsIgnoreCase("autre")){
+                return location;
+            }
         }
-        return localisation;
+        return "autre";
     }
 
     public static String canonilizeContract(String text){
         if(text == null || text.trim().isEmpty()) return "autre";
-        text = text.toLowerCase();
+        text = normalizeText(text.split("-")[0]);
         if(!CONTRACT_TYPE.contains(text)){
             return "autre";
         }
@@ -158,7 +160,7 @@ public class Job {
     }
 
     public String getDescription() {
-        return OriginalLink;
+        return Description;
     }
 
     public String getNiveauEtude() {

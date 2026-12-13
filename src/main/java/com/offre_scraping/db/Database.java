@@ -44,10 +44,6 @@ public final class Database {
               publisher TEXT,
               type_contrat TEXT,
               categorie TEXT,
-              predicted_categorie TEXT,
-              skills TEXT,
-              experience_years INTEGER,
-              salary TEXT,
               scraped_at TEXT
             )
             """;
